@@ -115,7 +115,7 @@ export function startHomePageTour(onSection: (s: HomeSection) => void) {
         element: '[data-tour="html-sandbox"]',
         popover: {
           title: iconTitle('code2', 'HTML 演示'),
-          description: '在线 HTML 编辑器，左边写代码右边实时预览。',
+          description: '老师上传的可视化演示，一个 HTML 一张卡，点开原地加载。',
           side: 'right',
           align: 'start',
         },

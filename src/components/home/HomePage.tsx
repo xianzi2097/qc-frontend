@@ -5,7 +5,7 @@ import Overview from './Overview';
 import CourseCatalog from './CourseCatalog';
 import CourseDetail from './CourseDetail';
 import Downloads from './Downloads';
-import HtmlSandbox from './HtmlSandbox';
+import VizGallery from './VizGallery';
 import CodePlayground from './CodePlayground';
 import Resources from './Resources';
 
@@ -198,7 +198,7 @@ export default function HomePage({ onLogin }: Props) {
             {section === 'courses' && <CourseCatalog mode="courses" onOpenCourse={handleCatalogOpen} />}
             {section === 'resources' && <Resources />}
             {section === 'downloads' && <Downloads />}
-            {section === 'html-sandbox' && <HtmlSandbox />}
+            {section === 'html-sandbox' && <VizGallery />}
             {section === 'compiler' && <CodePlayground />}
             {section === 'overview' && (
               <Overview

@@ -96,17 +96,18 @@ test.describe('M5b-6 资产族 · 管理面', () => {
     await page.getByRole('button', { name: '创建', exact: true }).click();
     await expect(page.getByText(name, { exact: true }).first(), '新建资源没出现在列表').toBeVisible();
 
-    // 挪书架（★）→ 切 bucket tab 看到
+    // 挪书架（★）→ D36 合并 TAB：同一列表里徽标变「书架」
     await page.getByText(name, { exact: true }).first().hover();
     await page.locator('[title="移到书架"]').click();
-    await page.getByRole('button', { name: '书架', exact: true }).click();
-    await expect(page.getByText(name, { exact: true }).first(), '挪书架后书架 tab 里没出现').toBeVisible();
+    const card = page.locator('.grid > div.group').filter({ hasText: name });
+    await expect(card.getByText('书架', { exact: true }), '挪书架后徽标没变').toBeVisible();
 
-    // 刷新读回（V2 持久化）
+    // 刷新读回（V2 持久化；合并列表里仍可见）
     await page.reload();
     await openAssets(page);
-    await page.getByRole('button', { name: '书架', exact: true }).click();
-    await expect(page.getByText(name, { exact: true }).first(), '刷新后书架里没读回').toBeVisible();
+    await expect(page.getByText(name, { exact: true }).first(), '刷新后没读回').toBeVisible();
+    await expect(page.locator('.grid > div.group').filter({ hasText: name })
+      .getByText('书架', { exact: true }), '刷新后书架徽标丢了').toBeVisible();
   });
 
   test('E31 文件树：上传 → 建目录 → 改名 → 上移排序 → 删除', async ({ page, request }) => {

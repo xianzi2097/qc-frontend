@@ -13,7 +13,8 @@ import {
 
 /**
  * 资产管理 —— 教师端（M5b-6 S2，P1 拍板：CourseManager+ResourcesManager 合并一页）
- * - bucket 五选一：courses=课程 / books=书架 / reference=资料 / download=软件下载 / viz=可视化（D35）
+ * - bucket 四 TAB：课程（含书架，D36 合并）/ 资料 / 软件 / 可视化（D35）
+ *   · 课程 TAB = courses+books 合并列表（★ 课程 / 书架徽标区分），新建/编辑表单里选「放哪」
  * - 可视化（D35）：一个演示 = 一行资产 = 根目录 index.html；详情内嵌 iframe（sandbox=allow-scripts）
  * - CRUD：POST /api/assets、PATCH（含挪 bucket）、DELETE（软删进回收站）
  * - 星标（仅课程族）：PATCH bucket 在 books/courses 间切换
@@ -24,10 +25,9 @@ import {
  */
 
 const BUCKETS: { value: Bucket; label: string }[] = [
-  { value: 'courses', label: '课程' },
-  { value: 'books', label: '书架' },
+  { value: 'courses', label: '课程' },      // D36：含书架（合并列表，表单里选放哪）
   { value: 'reference', label: '资料' },
-  { value: 'download', label: '软件下载' },
+  { value: 'download', label: '软件' },
   { value: 'viz', label: '可视化' },
 ];
 const isCourseFamily = (b: Bucket) => b === 'courses' || b === 'books';
@@ -95,23 +95,34 @@ export default function AssetManager() {
   const [showTrash, setShowTrash] = useState(false);
 
   // ── 资产列表 ──
+  /** 按 TAB 拉列表；课程 TAB = courses+books 合并（D36：两 TAB 并一，表单里选放哪） */
+  const fetchByTab = useCallback(async (b: Bucket): Promise<AssetRow[]> => {
+    const owner = userId ? `&owner=${encodeURIComponent(userId)}` : '';
+    if (b === 'courses') {
+      const [c, bk] = await Promise.all([
+        apiV2<{ items: AssetRow[] }>(`/api/assets?bucket=courses${owner}`),
+        apiV2<{ items: AssetRow[] }>(`/api/assets?bucket=books${owner}`),
+      ]);
+      return [...c.items, ...bk.items];   // 课程在前、书架在后
+    }
+    const d = await apiV2<{ items: AssetRow[] }>(`/api/assets?bucket=${b}${owner}`);
+    return d.items;
+  }, [userId]);
+
   const loadAssets = useCallback(async (b: Bucket) => {
     try {
-      const d = await apiV2<{ items: AssetRow[] }>(
-        `/api/assets?bucket=${b}${userId ? `&owner=${encodeURIComponent(userId)}` : ''}`);
-      setAssets(d.items);
+      setAssets(await fetchByTab(b));
     } catch (e) {
       console.error('加载资产失败', e);
     }
-  }, [userId]);
+  }, [fetchByTab]);
 
-  // 首次拉取：fetch 内联进 effect，setState 只在 .then 里（避免 effect 同步 setState）
+  // 首次拉取：setState 只在 .then 里（避免 effect 同步 setState）
   useEffect(() => {
-    apiV2<{ items: AssetRow[] }>(
-      `/api/assets?bucket=${bucket}${userId ? `&owner=${encodeURIComponent(userId)}` : ''}`)
-      .then(d => setAssets(d.items))
+    fetchByTab(bucket)
+      .then(items => setAssets(items))
       .catch(e => console.error('加载资产失败', e));
-  }, [bucket, userId]);
+  }, [bucket, fetchByTab]);
 
   // ── 文件树（逐层） ──
   const loadDir = useCallback(async (assetId: string, p: string) => {
@@ -665,8 +676,11 @@ export default function AssetManager() {
                     <div className="flex items-center gap-2">
                       <Icon className="w-5 h-5 text-brand-orange shrink-0" />
                       <span className="text-sm font-bold text-slate-900 truncate">{a.name}</span>
-                      {isCourseFamily(a.bucket) && a.bucket === 'courses' && (
+                      {a.bucket === 'courses' && (
                         <span className="text-xs text-amber-500 shrink-0">★ 课程</span>
+                      )}
+                      {a.bucket === 'books' && (
+                        <span className="text-xs text-slate-400 shrink-0">书架</span>
                       )}
                     </div>
                     <div className="text-xs text-slate-500 mt-1">

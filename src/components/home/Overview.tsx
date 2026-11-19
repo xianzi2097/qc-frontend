@@ -34,7 +34,7 @@ const TILE_GROUPS: { title: string; layout: string; items: { id: HomeSection; de
     items: [
       { id: 'compiler', desc: '写代码，直接运行' },
       { id: 'scratch', desc: '积木编程，新窗口打开' },
-      { id: 'html-sandbox', desc: '左边写代码，右边看效果' },
+      { id: 'html-sandbox', desc: '一个 HTML 一张卡，点开直接看' },
     ],
   },
   {
