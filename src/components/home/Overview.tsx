@@ -262,7 +262,7 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
                       strokeWidth={1.8}
                     />
                     <span className="max-w-40 truncate">{r.label}</span>
-                    {r.kind === 'section' && r.id === 'scratch' && (
+                    {r.kind === 'section' && (r.id === 'scratch' || r.id === 'docs') && (
                       <ExternalLink className="w-3 h-3 text-ed-muted opacity-40" />
                     )}
                   </button>
@@ -322,15 +322,18 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
                   <button
                     key={id}
                     onClick={() => onGoSection(id)}
-                    className="group flex items-center gap-3 p-4 rounded-xl border border-ed-line bg-card shadow-sm hover:border-brand hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer text-left"
+                    className="group relative flex items-center gap-3 p-4 rounded-xl border border-ed-line bg-card shadow-sm hover:border-brand hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer text-left"
                   >
+                    {/* 外链项（scratch/站点维基）：右上角外链标志 */}
+                    {(id === 'scratch' || id === 'docs') && (
+                      <ExternalLink className="absolute top-2.5 right-2.5 w-3.5 h-3.5 text-ed-muted opacity-40" />
+                    )}
                     <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${TILE_BG[id] ?? 'bg-brand-50 text-brand'}`}>
                       <Icon className="w-5 h-5" strokeWidth={1.8} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         <span className="text-[0.95rem] font-semibold text-ed-ink group-hover:text-brand transition-colors truncate">{nav.label}</span>
-                        {id === 'scratch' && <ExternalLink className="w-3.5 h-3.5 flex-shrink-0 text-ed-muted opacity-40" />}
                       </div>
                       <div className="text-[0.78rem] text-ed-muted truncate mt-0.5">{desc}</div>
                     </div>

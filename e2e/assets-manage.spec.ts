@@ -213,7 +213,7 @@ test.describe('M5b-6 资产族 · 管理面', () => {
     });
     await page.getByRole('button', { name: '创建', exact: true }).click();
     await expect(page.getByText(name, { exact: true }).first(), '可视化没出现在列表').toBeVisible();
-    await expect(page.getByText('HTML 演示').first(), '卡片缺 HTML 演示标识').toBeVisible();
+    await expect(page.getByText('可视化').first(), '卡片缺可视化标识').toBeVisible();
 
     // 点开 → 内嵌 iframe 且 sandbox 只给 allow-scripts（安全必须项）
     await page.getByText(name, { exact: true }).first().click();

@@ -684,7 +684,7 @@ export default function AssetManager() {
                       )}
                     </div>
                     <div className="text-xs text-slate-500 mt-1">
-                      {a.bucket === 'viz' ? 'HTML 演示' : (FORMAT_LABEL[a.format || 'folder'] || a.format) ?? ''}
+                      {a.bucket === 'viz' ? '可视化' : (FORMAT_LABEL[a.format || 'folder'] || a.format) ?? ''}
                     </div>
                     {a.tags && a.tags.length > 0 && (
                       <div className="flex flex-wrap gap-1 mt-2">

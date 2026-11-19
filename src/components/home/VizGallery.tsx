@@ -35,7 +35,7 @@ export default function VizGallery() {
             <ArrowLeft className="w-4 h-4" /> 返回列表
           </button>
         ) : (
-          <span className="text-ed-title font-semibold text-ed-ink flex-shrink-0">HTML 演示</span>
+          <span className="text-ed-title font-semibold text-ed-ink flex-shrink-0">可视化</span>
         )}
         {current && (
           <span className="text-sm font-medium text-ed-ink truncate">{current.name}</span>

@@ -39,12 +39,12 @@ export const NAV: { id: HomeSection; label: string; icon: typeof Home; color: st
   { id: 'overview', label: '开始', icon: Home, color: 'text-blue-600' },
   { id: 'books', label: '书架', icon: SquareLibrary, color: 'text-blue-600' },
   { id: 'courses', label: '课程', icon: Library, color: 'text-blue-600' },
+  { id: 'html-sandbox', label: '可视化', icon: Code2, color: 'text-violet-600' },
   { id: 'resources', label: '资料', icon: FileText, color: 'text-emerald-600' },
   { id: 'docs', label: '站点维基', icon: BookMarked, color: 'text-emerald-600' },
   { id: 'scratch', label: 'Scratch 4.0-QC', icon: Puzzle, color: 'text-violet-600' },
   { id: 'compiler', label: '在线编程', icon: Terminal, color: 'text-violet-600' },
   { id: 'downloads', label: '软件下载', icon: Download, color: 'text-violet-600' },
-  { id: 'html-sandbox', label: 'HTML 演示', icon: Code2, color: 'text-violet-600' },
 ];
 
 // ── 二级目录行样式：在学课程子列表共用；字号/缩进/间距微调只改这里 ──
@@ -258,6 +258,7 @@ export default function SideBar({
             >
               <Icon className={`w-5 h-5 shrink-0 ${item.color}`} strokeWidth={active ? 2.6 : 1.8} />
               {!rail && item.label}
+              {!rail && <ExternalLink className="w-3 h-3 ml-auto opacity-40" />}
             </button>
           );
         })()}
