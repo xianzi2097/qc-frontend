@@ -166,7 +166,19 @@ export default function HomePage({ onLogin }: Props) {
   };
 
   return (
-    <div className="ed-root h-screen flex overflow-hidden text-ed-body cursor-default" style={{ background: 'var(--page-bg)' }}>
+    <div
+      className="ed-root h-screen flex overflow-hidden text-ed-body cursor-default"
+      style={{
+        // 用非简写属性：background 简写会在重渲染时清掉 backgroundImage（React 警告）
+        backgroundColor: 'var(--page-bg)',
+        // D38：开始页纸纹背景铺满整屏（含侧边栏）；其他板块恢复纯色
+        ...(section === 'overview' && {
+          backgroundImage: 'url(/bg.webp)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }),
+      }}
+    >
       {/* ── 左侧控制台 ── */}
       <SideBar
         section={section}

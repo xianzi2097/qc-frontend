@@ -148,12 +148,9 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
   // ── 主题配色：顶栏按钮点开后，在按钮左侧弹圆点选择器（第四个圆点展开色条） ──
 
   return (
-    <div
-      className="flex-1 flex flex-col min-h-0 overflow-hidden"
-      style={{ backgroundImage: 'url(/bg.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
-    >
+    <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
       {/* ── 顶栏：配色按钮在右上角，点开后弹层贴在按钮左侧 ── */}
-      {/* 背景透明让 bg.png 一直铺到顶（D37：不截断背景框） */}
+      {/* 背景透明：纸纹由 HomePage 根容器统一铺（含侧边栏，D38） */}
       <header className="relative flex-shrink-0 flex items-center gap-2 px-6 h-14 border-b border-ed-line">
         <span className="text-ed-title font-semibold text-ed-ink">开始</span>
         <div className="ml-auto relative">
