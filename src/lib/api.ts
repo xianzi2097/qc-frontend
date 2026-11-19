@@ -9,7 +9,7 @@ import type { PortalUser } from './useAuth';
 
 const nocache = () => `t=${Date.now()}`;
 
-// ═══ 资产族（V2：/api/assets · bucket 四值 · M5b-6） ═══
+// ═══ 资产族（V2：/api/assets · bucket 五值 · M5b-6） ═══
 
 /** V2 资产行（列表/详情的 data 一行；publish 仅 owner/admin 在详情额外得） */
 export interface AssetRow {

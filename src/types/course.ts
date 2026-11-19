@@ -2,8 +2,8 @@
  * 课程相关的共享类型定义
  */
 
-/** 资产分类（V2 bucket 四值，取代旧 shelf/category 词汇） */
-export type Bucket = 'courses' | 'books' | 'reference' | 'download';
+/** 资产分类（V2 bucket 五值，取代旧 shelf/category 词汇；viz=D35 可视化） */
+export type Bucket = 'courses' | 'books' | 'reference' | 'download' | 'viz';
 
 // 资产类型（课程/书架/资料/软件共用一行形状，M5b-6）
 export interface Course {

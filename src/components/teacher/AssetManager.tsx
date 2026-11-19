@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import {
-  ArrowDown, ArrowLeft, ArrowUp, ChevronRight, Download, FileText, Folder,
+  ArrowDown, ArrowLeft, ArrowUp, ChevronRight, Code2, Download, FileText, Folder,
   FolderPlus, Hammer, Pencil, Plus, RefreshCw, Star, Trash2, Upload, X,
 } from 'lucide-react';
 import { apiV2, fileHref, zipHref, type AssetRow } from '../../lib/api';
@@ -13,7 +13,8 @@ import {
 
 /**
  * 资产管理 —— 教师端（M5b-6 S2，P1 拍板：CourseManager+ResourcesManager 合并一页）
- * - bucket 四选一：courses=课程 / books=书架 / reference=资料 / download=软件下载
+ * - bucket 五选一：courses=课程 / books=书架 / reference=资料 / download=软件下载 / viz=可视化（D35）
+ * - 可视化（D35）：一个演示 = 一行资产 = 根目录 index.html；详情内嵌 iframe（sandbox=allow-scripts）
  * - CRUD：POST /api/assets、PATCH（含挪 bucket）、DELETE（软删进回收站）
  * - 星标（仅课程族）：PATCH bucket 在 books/courses 间切换
  * - 文件树（S3）：逐层钻取 + 上传/建目录/改名/物理删/上下移排序/下载
@@ -27,8 +28,11 @@ const BUCKETS: { value: Bucket; label: string }[] = [
   { value: 'books', label: '书架' },
   { value: 'reference', label: '资料' },
   { value: 'download', label: '软件下载' },
+  { value: 'viz', label: '可视化' },
 ];
 const isCourseFamily = (b: Bucket) => b === 'courses' || b === 'books';
+/** D35：可视化演示页固定存根目录 index.html（更换 = 重传覆盖） */
+const VIZ_FILE = 'index.html';
 
 const PUBLISH_STATE: Record<string, { text: string; cls: string }> = {
   none: { text: '尚未渲染', cls: 'text-slate-500' },
@@ -57,6 +61,7 @@ export default function AssetManager() {
   const [newType, setNewType] = useState('scratch');
   const [newFormat, setNewFormat] = useState('scratch');
   const [newShelf, setNewShelf] = useState<Bucket>('courses');   // 课程族：课程↔书架开关（打开面板时跟随当前 tab）
+  const [newVizFile, setNewVizFile] = useState<File | null>(null); // D35：可视化创建时选的演示 HTML
 
   // 编辑
   const [editing, setEditing] = useState<AssetRow | null>(null);
@@ -78,6 +83,8 @@ export default function AssetManager() {
   const [renameValue, setRenameValue] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
   const folderInput = useRef<HTMLInputElement>(null);
+  const vizInput = useRef<HTMLInputElement>(null);   // D35：详情面板更换演示 HTML
+  const [vizKey, setVizKey] = useState(0);           // 更换后 bump → iframe 重载
 
   // 发布
   const [publish, setPublish] = useState<{ state?: string; message?: string }>({ state: 'none' });
@@ -130,15 +137,23 @@ export default function AssetManager() {
   const handleCreate = async () => {
     const name = newName.trim();
     if (!name) return;
+    if (bucket === 'viz' && !newVizFile) { setMsg('请先选择要演示的 HTML 文件'); return; }
     setMsg('');
     try {
       // 课程族：bucket 由开关决定（课程↔书架）；其余分类跟随当前 tab
       const effBucket = isCourseFamily(bucket) ? newShelf : bucket;
       const body: Record<string, unknown> = { bucket: effBucket, name, description: newDesc.trim(), tags: newTags };
       if (isCourseFamily(effBucket)) { body.type = newType; body.format = newFormat; }
-      await apiV2('/api/assets', { method: 'POST', body: JSON.stringify(body) });
+      const created = await apiV2<{ id: string }>('/api/assets', { method: 'POST', body: JSON.stringify(body) });
+      if (effBucket === 'viz' && newVizFile) {
+        // D35：演示 HTML 固定落根目录 index.html（更换 = 重传覆盖）
+        const fd = new FormData();
+        fd.append('file', newVizFile, VIZ_FILE);
+        fd.append('path', VIZ_FILE);
+        await apiV2(`/api/assets/${encodeURIComponent(created.id)}/files/upload`, { method: 'POST', body: fd });
+      }
       setShowCreate(false);
-      setNewName(''); setNewDesc(''); setNewTags([]); setNewTagInput('');
+      setNewName(''); setNewDesc(''); setNewTags([]); setNewTagInput(''); setNewVizFile(null);
       setMsg(`资源「${name}」已创建`);
       loadAssets(bucket);
     } catch (e) {
@@ -207,6 +222,23 @@ export default function AssetManager() {
 
   // ── 文件操作 ──
   const refreshDir = () => { if (selected) loadDir(selected.id, path); };
+
+  /** D35：更换可视化演示页（重传覆盖根目录 index.html） */
+  const handleVizReplace = async (files: FileList | null) => {
+    if (!selected || !files || files.length === 0) return;
+    setMsg('');
+    try {
+      const fd = new FormData();
+      fd.append('file', files[0], VIZ_FILE);
+      fd.append('path', VIZ_FILE);
+      await apiV2(`/api/assets/${encodeURIComponent(selected.id)}/files/upload`, { method: 'POST', body: fd });
+      setMsg('演示页已更新');
+      setVizKey(k => k + 1);
+      loadDir(selected.id, '');
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : '上传失败');
+    }
+  };
 
   const handleUpload = async (files: FileList | null, useRelPath: boolean) => {
     if (!selected || !files || files.length === 0) return;
@@ -363,6 +395,8 @@ export default function AssetManager() {
   };
 
   const pathParts = path ? path.split('/') : [];
+  const isViz = selected?.bucket === 'viz';
+  const hasVizFile = !!entries?.some(e => e.type === 'file' && e.name === VIZ_FILE);
 
   return (
     <div className="flex flex-col gap-3 h-[70vh] animate-fadeIn">
@@ -406,6 +440,15 @@ export default function AssetManager() {
                 placeholder="标签，回车添加"
                 className="text-xs bg-white border border-slate-300 rounded-full px-2 py-0.5 w-28 outline-none focus:border-brand-orange" />
             </div>
+            {bucket === 'viz' && (
+              <div className="flex items-center gap-2 text-xs">
+                <span className="text-slate-500 shrink-0">演示页面：</span>
+                <input type="file" accept=".html,.htm"
+                  onChange={e => setNewVizFile(e.target.files?.[0] ?? null)}
+                  className="text-xs text-slate-600" />
+                {newVizFile && <span className="text-emerald-600 truncate">{newVizFile.name}</span>}
+              </div>
+            )}
             {isCourseFamily(bucket) && (
               <>
                 <div className="flex items-center gap-2 text-xs">
@@ -487,7 +530,39 @@ export default function AssetManager() {
             )}
           </div>
 
-          {/* 根目录工具栏 */}
+          {/* D35 可视化：内嵌演示页（不露文件树，一卡一页面） */}
+          {isViz && (
+            <div className="flex-1 min-h-0 flex flex-col">
+              <div className="px-5 py-2 border-b border-slate-200 flex items-center gap-2 flex-wrap">
+                <input ref={vizInput} type="file" accept=".html,.htm" className="hidden"
+                  onChange={e => { handleVizReplace(e.target.files); e.target.value = ''; }} />
+                <button onClick={() => vizInput.current?.click()}
+                  className="text-xs bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-1 hover:border-brand-orange">
+                  <Upload className="w-3.5 h-3.5" /> {hasVizFile ? '更换 HTML' : '上传 HTML'}
+                </button>
+                {hasVizFile && (
+                  <a href={fileHref(selected.id, VIZ_FILE)} target="_blank" rel="noreferrer"
+                    className="text-xs text-brand-orange hover:underline">新窗口打开</a>
+                )}
+                <div className="flex-1" />
+                <span className="text-xs text-slate-400">一个可视化 = 一个 index.html</span>
+              </div>
+              {entries === null ? (
+                <div className="p-6 text-sm text-slate-500 text-center">加载中…</div>
+              ) : hasVizFile ? (
+                <iframe key={vizKey} src={fileHref(selected.id, VIZ_FILE)}
+                  sandbox="allow-scripts" title={`${selected.name} 演示`}
+                  className="flex-1 w-full border-0 bg-white" />
+              ) : (
+                <div className="p-6 text-sm text-slate-500 text-center">
+                  还没有演示页，点上方「上传 HTML」选一个文件
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* 根目录工具栏（viz 不露） */}
+          {!isViz && (
           <div className="px-5 py-2 border-b border-slate-200 flex items-center gap-2 flex-wrap">
             {/* 面包屑 */}
             <button onClick={() => { const p = ''; setPath(p); loadDir(selected.id, p); }}
@@ -518,9 +593,8 @@ export default function AssetManager() {
             </button>
             <button onClick={refreshDir} title="刷新"
               className="text-slate-500 hover:text-brand-orange p-1 rounded hover:bg-slate-100"><RefreshCw className="w-4 h-4" /></button>
-          </div>
-
-          {showMkdir && (
+          </div>          )}
+          {showMkdir && !isViz && (
             <div className="px-5 py-2 border-b border-slate-200 flex gap-2">
               <input autoFocus value={mkdirName} onChange={e => setMkdirName(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') handleMkdir(); if (e.key === 'Escape') setShowMkdir(false); }}
@@ -531,7 +605,8 @@ export default function AssetManager() {
             </div>
           )}
 
-          {/* 文件列表（逐层钻取） */}
+          {/* 文件列表（逐层钻取；viz 不露） */}
+          {!isViz && (
           <div className="flex-1 overflow-y-auto">
             {entries === null ? (
               <div className="p-6 text-sm text-slate-500 text-center">加载中…</div>
@@ -571,6 +646,7 @@ export default function AssetManager() {
               </div>
             ))}
           </div>
+          )}
         </div>
       ) : (
         <div className="flex-1 min-h-0 overflow-y-auto">
@@ -582,7 +658,7 @@ export default function AssetManager() {
           ) : (
             <div className="grid grid-cols-3 gap-4 p-1">
               {assets.map(a => {
-                const Icon = TYPE_LUCIDE[a.type] ?? Folder;
+                const Icon = a.bucket === 'viz' ? Code2 : TYPE_LUCIDE[a.type] ?? Folder;
                 return (
                   <div key={a.id} onClick={() => openAsset(a)}
                     className="group bg-white border border-slate-300 rounded-2xl p-4 cursor-pointer hover:border-brand-orange transition-colors">
@@ -594,7 +670,7 @@ export default function AssetManager() {
                       )}
                     </div>
                     <div className="text-xs text-slate-500 mt-1">
-                      {(FORMAT_LABEL[a.format || 'folder'] || a.format) ?? ''}
+                      {a.bucket === 'viz' ? 'HTML 演示' : (FORMAT_LABEL[a.format || 'folder'] || a.format) ?? ''}
                     </div>
                     {a.tags && a.tags.length > 0 && (
                       <div className="flex flex-wrap gap-1 mt-2">

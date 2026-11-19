@@ -195,4 +195,29 @@ test.describe('M5b-6 资产族 · 管理面', () => {
     await page.getByRole('button', { name: '关闭' }).click();
     await expect(page.getByText(name, { exact: true }).first(), '恢复后列表没回来').toBeVisible();
   });
+
+  test('E34 可视化（D35）：新建带 HTML → 卡片 → 详情内嵌 iframe（sandbox）', async ({ page, request }) => {
+    await resetAssets(request);
+    await loginAs(page, TCHR, TCHR_PW);
+    await openAssets(page);
+    await page.getByRole('button', { name: '可视化', exact: true }).click();
+
+    // 新建：名称 + 选一个 HTML 文件（一个可视化 = 一个 html）
+    const name = `e2eviz-${ts()}`;
+    await page.getByRole('button', { name: '新建资源' }).click();
+    await page.getByPlaceholder('资源名称').fill(name);
+    await page.locator('input[type="file"]').first().setInputFiles({
+      name: 'demo.html', mimeType: 'text/html',
+      buffer: Buffer.from('<h1>viz e2e</h1>'),
+    });
+    await page.getByRole('button', { name: '创建', exact: true }).click();
+    await expect(page.getByText(name, { exact: true }).first(), '可视化没出现在列表').toBeVisible();
+    await expect(page.getByText('HTML 演示').first(), '卡片缺 HTML 演示标识').toBeVisible();
+
+    // 点开 → 内嵌 iframe 且 sandbox 只给 allow-scripts（安全必须项）
+    await page.getByText(name, { exact: true }).first().click();
+    const frame = page.frameLocator('iframe');
+    await expect(frame.locator('h1'), 'iframe 没渲染出演示页').toHaveText('viz e2e');
+    await expect(page.locator('iframe'), 'iframe 缺 sandbox').toHaveAttribute('sandbox', 'allow-scripts');
+  });
 });
