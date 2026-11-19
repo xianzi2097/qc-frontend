@@ -150,7 +150,7 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
   return (
     <div
       className="flex-1 flex flex-col min-h-0 overflow-hidden"
-      style={{ backgroundImage: 'url(/bg.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+      style={{ backgroundImage: 'url(/bg.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       {/* ── 顶栏：配色按钮在右上角，点开后弹层贴在按钮左侧 ── */}
       {/* 背景透明让 bg.png 一直铺到顶（D37：不截断背景框） */}
