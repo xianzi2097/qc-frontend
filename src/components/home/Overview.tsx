@@ -153,7 +153,8 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
       style={{ backgroundImage: 'url(/bg.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       {/* ── 顶栏：配色按钮在右上角，点开后弹层贴在按钮左侧 ── */}
-      <header className="relative flex-shrink-0 flex items-center gap-2 px-6 h-14 border-b border-ed-line" style={{ background: 'var(--bookshelf-header-bg)' }}>
+      {/* 背景透明让 bg.png 一直铺到顶（D37：不截断背景框） */}
+      <header className="relative flex-shrink-0 flex items-center gap-2 px-6 h-14 border-b border-ed-line">
         <span className="text-ed-title font-semibold text-ed-ink">开始</span>
         <div className="ml-auto relative">
           <button
