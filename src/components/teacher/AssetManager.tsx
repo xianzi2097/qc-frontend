@@ -253,9 +253,13 @@ export default function AssetManager() {
 
   const handleUpload = async (files: FileList | null, useRelPath: boolean) => {
     if (!selected || !files || files.length === 0) return;
-    setMsg('');
+    const list = Array.from(files);
+    const total = list.length;
     let done = 0;
-    for (const f of Array.from(files)) {
+    let failed = 0;
+    let lastErr = '';
+    setMsg(`⏳ 正在上传 0/${total}…`);
+    for (const f of list) {
       const rel = useRelPath ? (f as File & { webkitRelativePath?: string }).webkitRelativePath || f.name : f.name;
       const full = path ? `${path}/${rel}` : rel;
       const fd = new FormData();
@@ -265,10 +269,14 @@ export default function AssetManager() {
         await apiV2(`/api/assets/${encodeURIComponent(selected.id)}/files/upload`, { method: 'POST', body: fd });
         done++;
       } catch (e) {
-        setMsg(e instanceof Error ? e.message : `上传「${f.name}」失败`);
+        failed++;
+        lastErr = e instanceof Error ? e.message : `上传「${f.name}」失败`;
       }
+      setMsg(`⏳ 正在上传 ${done + failed}/${total}…`);
     }
-    if (done > 0) setMsg(`已上传 ${done} 个文件`);
+    if (failed === 0) setMsg(`✅ 已上传 ${done} 个文件`);
+    else if (done > 0) setMsg(`⚠️ 上传完成：成功 ${done} 个，失败 ${failed} 个（${lastErr}）`);
+    else setMsg(`❌ 上传失败：${lastErr}`);
     refreshDir();
   };
 

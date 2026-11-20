@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Code2, Cog, Download, Folder, Puzzle } from 'lucide-react';
+import { Code2, Cog, Download, Folder, Puzzle } from 'lucide-react';
 
 import ResourceFileTree from './ResourceFileTree';
 import { fetchResources, zipHref } from '../../lib/api';
@@ -11,7 +11,7 @@ import type { Course } from '../../types/course';
 const TYPE_ICON = { scratch: Puzzle, python: Code2, cpp: Cog } as const;
 const TYPE_COLOR: Record<string, string> = { scratch: 'var(--color-brand)', python: '#22c55e', cpp: '#94a3b8' };
 
-/** 软件下载 — 内容区视图：编号条目 + hairline 分隔；点击条目进入 ResourceFileTree 内容视图 */
+/** 软件下载 — 内容区视图：竖版卡片网格（点卡片进文件树，悬停右上角直下 zip） */
 export default function Downloads() {
 
   const [courses, setCourses] = useState<Course[]>([]);
@@ -44,54 +44,45 @@ export default function Downloads() {
         <span className="text-ed-title font-semibold text-ed-ink flex-shrink-0">软件下载</span>
       </header>
 
-      {/* ── 软件列表 ── */}
-      <div className="flex-1 overflow-y-auto min-h-0 px-8 pb-8" style={{ scrollbarWidth: 'thin' }}>
+      {/* ── 软件列表：竖版卡片网格 ── */}
+      <div className="flex-1 overflow-y-auto min-h-0 px-8 py-6" style={{ scrollbarWidth: 'thin' }}>
         {loading ? (
           <CenterNote text="加载中…" />
         ) : courses.length === 0 ? (
           <CenterNote text="暂无软件" />
         ) : (
-          <div>
-            {courses.map((c, i) => {
-              const Icon = TYPE_ICON[c.type as keyof typeof TYPE_ICON];
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4">
+            {courses.map((c) => {
+              const Icon = TYPE_ICON[c.type as keyof typeof TYPE_ICON] ?? Folder;
+              const color = TYPE_COLOR[c.type] ?? '#8a8f98';
+              const label = c.format && FORMAT_LABEL[c.format] ? FORMAT_LABEL[c.format] : '';
               return (
-                <div
-                  key={c.id}
-                  className="group flex items-center gap-5 py-5 px-2 -mx-2 border-b border-ed-line hover:bg-black/[0.02] transition-colors"
-                >
+                <div key={c.id} className="group relative">
                   <button
                     onClick={() => setSelected(c)}
-                    className="flex items-center gap-5 flex-1 min-w-0 text-left cursor-pointer"
+                    className="w-full aspect-[3/4] flex flex-col items-center justify-center gap-4 p-5 rounded-2xl border border-ed-line bg-card hover:border-brand hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer text-center"
                   >
-                    <span className="ed-serif text-sm text-ed-muted w-7 flex-shrink-0">
-                      {String(i + 1).padStart(2, '0')}
+                    <span
+                      className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
+                      style={{ backgroundColor: `${color}1a` }}
+                    >
+                      <Icon className="w-7 h-7" strokeWidth={1.5} style={{ color }} />
                     </span>
-                    {Icon ? (
-                      <Icon size={20} strokeWidth={1.5} style={{ color: TYPE_COLOR[c.type] ?? '#8a8f98' }} className="flex-shrink-0" />
-                    ) : (
-                      <Folder size={20} strokeWidth={1.5} className="text-ed-muted flex-shrink-0" />
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-base font-semibold text-ed-ink truncate group-hover:text-brand transition-colors">
+                    <div className="min-w-0 w-full">
+                      <h3 className="text-sm font-semibold text-ed-ink truncate group-hover:text-brand transition-colors">
                         {c.name}
                       </h3>
-                      <p className="text-xs text-ed-muted mt-0.5">
-                        {c.format && FORMAT_LABEL[c.format] ? FORMAT_LABEL[c.format] : ''}
-                      </p>
+                      {label && <p className="text-xs text-ed-muted mt-1.5">{label}</p>}
                     </div>
                   </button>
-                  {/* 直接下载整个资源，不用点进去 */}
+                  {/* 悬停卡片右上角：直接下载 zip（不用点进去） */}
                   <a
                     href={zipHref(c.id)}
                     title={`下载「${c.name}」`}
-                    className="p-1.5 text-ed-muted opacity-0 group-hover:opacity-100 hover:text-brand transition-all no-underline flex-shrink-0"
+                    className="absolute top-2.5 right-2.5 p-2 rounded-lg border border-ed-line bg-white text-ed-muted opacity-0 group-hover:opacity-100 hover:text-brand hover:border-brand transition-all no-underline"
                   >
-                    <Download size={15} />
+                    <Download className="w-4 h-4" />
                   </a>
-                  <ArrowRight
-                    size={16}
-                    className="flex-shrink-0 text-ed-muted group-hover:text-brand group-hover:translate-x-1 transition-all"
-                  />
                 </div>
               );
             })}
