@@ -51,7 +51,7 @@ export default function Downloads() {
         ) : courses.length === 0 ? (
           <CenterNote text="暂无软件" />
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 xl:grid-cols-10 gap-3">
             {courses.map((c) => {
               const Icon = TYPE_ICON[c.type as keyof typeof TYPE_ICON] ?? Folder;
               const color = TYPE_COLOR[c.type] ?? '#8a8f98';
@@ -60,19 +60,19 @@ export default function Downloads() {
                 <div key={c.id} className="group relative">
                   <button
                     onClick={() => setSelected(c)}
-                    className="w-full aspect-[3/4] flex flex-col items-center justify-center gap-4 p-5 rounded-2xl border border-ed-line bg-card hover:border-brand hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer text-center"
+                    className="w-full aspect-[3/4] flex flex-col items-center justify-center gap-2 p-2.5 rounded-xl border border-ed-line bg-card hover:border-brand hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer text-center"
                   >
                     <span
-                      className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
+                      className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
                       style={{ backgroundColor: `${color}1a` }}
                     >
-                      <Icon className="w-7 h-7" strokeWidth={1.5} style={{ color }} />
+                      <Icon className="w-4 h-4" strokeWidth={1.5} style={{ color }} />
                     </span>
                     <div className="min-w-0 w-full">
-                      <h3 className="text-sm font-semibold text-ed-ink truncate group-hover:text-brand transition-colors">
+                      <h3 className="text-xs font-semibold text-ed-ink truncate group-hover:text-brand transition-colors">
                         {c.name}
                       </h3>
-                      {label && <p className="text-xs text-ed-muted mt-1.5">{label}</p>}
+                      {label && <p className="text-[0.6875rem] text-ed-muted mt-0.5">{label}</p>}
                     </div>
                   </button>
                   {/* 悬停卡片右上角：直接下载 zip（不用点进去） */}
