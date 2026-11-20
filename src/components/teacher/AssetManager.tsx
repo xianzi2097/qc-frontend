@@ -203,8 +203,21 @@ export default function AssetManager() {
       await apiV2(`/api/assets/${encodeURIComponent(editing.id)}`, {
         method: 'PATCH', body: JSON.stringify(body),
       });
+      // 乐观更新本地列表：修复竞态——loadAssets 异步未返回时点开会拿到旧 format（渲染按钮"消失"）
+      const becameEbook = isCourseFamily(editing.bucket) && editing.format !== 'ebook' && editFormat === 'ebook';
+      const patched: Partial<AssetRow> = {
+        name: editName.trim(), description: editDesc.trim(), tags: editTags,
+      };
+      if (isCourseFamily(editing.bucket)) {
+        Object.assign(patched, { type: editType, format: editFormat, shareable: editShareable, bucket: editShelf });
+      }
+      setAssets(prev => prev.map(x => (x.id === editing.id ? { ...x, ...patched } : x)));
+      setSelected(prev => (prev && prev.id === editing.id ? { ...prev, ...patched } : prev));
       setEditing(null);
-      setMsg('已保存');
+      // 切成电子书 → 明确引导去渲染（用户拍板：保存后要提示）
+      setMsg(becameEbook
+        ? '已保存并设为电子书——上传 Markdown 后点「保存并渲染」即可生成'
+        : '已保存');
       loadAssets(bucket);
     } catch (e) {
       const code = e instanceof ApiError ? e.code : 0;
