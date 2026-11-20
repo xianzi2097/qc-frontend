@@ -3,7 +3,7 @@ import {
   ArrowDown, ArrowLeft, ArrowUp, ChevronRight, Code2, Download, FileText, Folder,
   FolderPlus, Hammer, Pencil, Plus, RefreshCw, Star, Trash2, Upload, X,
 } from 'lucide-react';
-import { apiV2, fileHref, zipHref, type AssetRow } from '../../lib/api';
+import { apiV2, ApiError, fileHref, zipHref, type AssetRow } from '../../lib/api';
 import { confirmDelete } from '../ui/confirmDelete';
 import { useAuth } from '../../lib/useAuth';
 import {
@@ -62,6 +62,7 @@ export default function AssetManager() {
   const [newFormat, setNewFormat] = useState('scratch');
   const [newShelf, setNewShelf] = useState<Bucket>('courses');   // 课程族：课程↔书架开关（打开面板时跟随当前 tab）
   const [newVizFile, setNewVizFile] = useState<File | null>(null); // D35：可视化创建时选的演示 HTML
+  const [createErr, setCreateErr] = useState('');   // 创建错误（面板内联红字，重名 5001/6001 等）
 
   // 编辑
   const [editing, setEditing] = useState<AssetRow | null>(null);
@@ -73,6 +74,7 @@ export default function AssetManager() {
   const [editFormat, setEditFormat] = useState('scratch');
   const [editShareable, setEditShareable] = useState(false);   // D34：课程下载开关
   const [editShelf, setEditShelf] = useState<Bucket>('courses');   // 课程族：课程↔书架开关
+  const [editErr, setEditErr] = useState('');       // 保存错误（弹窗内联红字，重名等）
 
   // 文件树（逐层钻取）
   const [path, setPath] = useState('');
@@ -147,9 +149,9 @@ export default function AssetManager() {
   // ── 新建 ──
   const handleCreate = async () => {
     const name = newName.trim();
-    if (!name) return;
-    if (bucket === 'viz' && !newVizFile) { setMsg('请先选择要演示的 HTML 文件'); return; }
+    if (!name) { setMsg('请输入资源名称'); setCreateErr('请输入资源名称'); return; }
     setMsg('');
+    setCreateErr('');
     try {
       // 课程族：bucket 由开关决定（课程↔书架）；其余分类跟随当前 tab
       const effBucket = isCourseFamily(bucket) ? newShelf : bucket;
@@ -168,7 +170,13 @@ export default function AssetManager() {
       setMsg(`资源「${name}」已创建`);
       loadAssets(bucket);
     } catch (e) {
-      setMsg(e instanceof Error ? e.message : '创建失败');   // 重名 5001/6001
+      // 重名 5001/6001：名字在 owner 名下全部分类全局唯一（D16），可能在别的分类里
+      const code = e instanceof ApiError ? e.code : 0;
+      const friendly = code === 5001 || code === 6001
+        ? `已有同名资源「${name}」——名字在你名下所有分类中唯一（可能在其他分类里），请换个名字`
+        : (e instanceof Error ? e.message : '创建失败');
+      setCreateErr(friendly);
+      setMsg(friendly);
     }
   };
 
@@ -179,6 +187,7 @@ export default function AssetManager() {
     setEditType(a.type || 'scratch'); setEditFormat(a.format || 'scratch');
     setEditShareable(!!a.shareable);
     setEditShelf(a.bucket);
+    setEditErr('');
     setMsg('');
   };
 
@@ -198,7 +207,12 @@ export default function AssetManager() {
       setMsg('已保存');
       loadAssets(bucket);
     } catch (e) {
-      setMsg(e instanceof Error ? e.message : '保存失败');
+      const code = e instanceof ApiError ? e.code : 0;
+      const friendly = code === 5001 || code === 6001
+        ? `已有同名资源「${editName.trim()}」——名字在你名下所有分类中唯一，请换个名字`
+        : (e instanceof Error ? e.message : '保存失败');
+      setEditErr(friendly);
+      setMsg(friendly);
     }
   };
 
@@ -435,7 +449,7 @@ export default function AssetManager() {
           className="text-slate-500 hover:text-brand-orange p-1.5 rounded hover:bg-slate-100"><RefreshCw className="w-4 h-4" /></button>
         <button onClick={() => { setShowTrash(true); loadTrash(); }}
           className="text-xs bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded-lg hover:border-brand-orange">回收站</button>
-        <button onClick={() => { setShowCreate(v => !v); if (!showCreate) setNewShelf(isCourseFamily(bucket) ? bucket : 'courses'); setMsg(''); }}
+        <button onClick={() => { setShowCreate(v => !v); if (!showCreate) setNewShelf(isCourseFamily(bucket) ? bucket : 'courses'); setMsg(''); setCreateErr(''); }}
           className="text-xs bg-brand-orange text-black font-bold px-3 py-1.5 rounded-lg flex items-center gap-1">
           <Plus className="w-3.5 h-3.5" /> 新建资源
         </button>
@@ -445,9 +459,9 @@ export default function AssetManager() {
       {showCreate && (
         <div className="bg-white border border-slate-300 rounded-2xl p-4 grid grid-cols-2 gap-4">
           <div className="space-y-2">
-            <input autoFocus value={newName} onChange={e => setNewName(e.target.value)}
+            <input autoFocus value={newName} onChange={e => { setNewName(e.target.value); setCreateErr(''); }}
               placeholder="资源名称"
-              className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm text-slate-900 outline-none focus:border-brand-orange" />
+              className={`w-full bg-white border rounded-lg px-3 py-1.5 text-sm text-slate-900 outline-none ${createErr ? 'border-rose-400 focus:border-rose-500' : 'border-slate-300 focus:border-brand-orange'}`} />
             <div className="flex flex-wrap gap-1">
               {newTags.map(t => (
                 <span key={t} className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full flex items-center gap-1">
@@ -480,7 +494,8 @@ export default function AssetManager() {
                   </div>
                   <span className="text-slate-400">{newShelf === 'courses' ? '主页课程区展示' : '主页书架区展示'}</span>
                 </div>
-                <div className="flex flex-wrap gap-1">
+                <div className="flex flex-wrap gap-1 items-center">
+                  <span className="text-xs text-slate-500 shrink-0 mr-1">课程分类：</span>
                   {TYPE_OPTIONS.map(t => (
                     <button key={t.value} onClick={() => setNewType(t.value)}
                       className={`text-xs px-2.5 py-1 rounded-lg ${newType === t.value ? 'bg-brand-orange text-black font-bold' : 'bg-white border border-slate-300 text-slate-600'}`}>
@@ -488,7 +503,8 @@ export default function AssetManager() {
                     </button>
                   ))}
                 </div>
-                <div className="flex flex-wrap gap-1">
+                <div className="flex flex-wrap gap-1 items-center">
+                  <span className="text-xs text-slate-500 shrink-0 mr-1">文档类型：</span>
                   {FORMAT_OPTIONS.map(f => (
                     <button key={f.value} onClick={() => setNewFormat(f.value)}
                       className={`text-xs px-2.5 py-1 rounded-lg ${newFormat === f.value ? 'bg-brand-orange text-black font-bold' : 'bg-white border border-slate-300 text-slate-600'}`}>
@@ -503,6 +519,9 @@ export default function AssetManager() {
             <textarea value={newDesc} onChange={e => setNewDesc(e.target.value)} rows={6}
               placeholder="描述（可选）"
               className="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 outline-none focus:border-brand-orange resize-none" />
+            {createErr && (
+              <div className="text-xs text-rose-600 font-medium leading-relaxed">⚠️ {createErr}</div>
+            )}
             <div className="flex gap-2 justify-end">
               <button onClick={() => setShowCreate(false)}
                 className="text-xs bg-white border border-slate-300 text-slate-600 px-3 py-1.5 rounded-lg">取消</button>
@@ -772,19 +791,25 @@ export default function AssetManager() {
                 </div>
               )}
               {isCourseFamily(editing.bucket) && (
-                <div className="flex flex-wrap gap-1">
-                  {TYPE_OPTIONS.map(t => (
-                    <button key={t.value} onClick={() => setEditType(t.value)}
-                      className={`text-xs px-2.5 py-1 rounded-lg ${editType === t.value ? 'bg-brand-orange text-black font-bold' : 'bg-white border border-slate-300 text-slate-600'}`}>
-                      {t.label}
-                    </button>
-                  ))}
-                  {FORMAT_OPTIONS.map(f => (
-                    <button key={f.value} onClick={() => setEditFormat(f.value)}
-                      className={`text-xs px-2.5 py-1 rounded-lg ${editFormat === f.value ? 'bg-brand-orange text-black font-bold' : 'bg-white border border-slate-300 text-slate-600'}`}>
-                      {f.label}
-                    </button>
-                  ))}
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap gap-1 items-center">
+                    <span className="text-xs text-slate-500 shrink-0 mr-1">课程分类：</span>
+                    {TYPE_OPTIONS.map(t => (
+                      <button key={t.value} onClick={() => setEditType(t.value)}
+                        className={`text-xs px-2.5 py-1 rounded-lg ${editType === t.value ? 'bg-brand-orange text-black font-bold' : 'bg-white border border-slate-300 text-slate-600'}`}>
+                        {t.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap gap-1 items-center">
+                    <span className="text-xs text-slate-500 shrink-0 mr-1">文档类型：</span>
+                    {FORMAT_OPTIONS.map(f => (
+                      <button key={f.value} onClick={() => setEditFormat(f.value)}
+                        className={`text-xs px-2.5 py-1 rounded-lg ${editFormat === f.value ? 'bg-brand-orange text-black font-bold' : 'bg-white border border-slate-300 text-slate-600'}`}>
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
               {isCourseFamily(editing.bucket) && (
@@ -798,6 +823,9 @@ export default function AssetManager() {
               )}
               <textarea value={editDesc} onChange={e => setEditDesc(e.target.value)} rows={5} placeholder="描述"
                 className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 outline-none focus:border-brand-orange resize-none" />
+              {editErr && (
+                <div className="text-xs text-rose-600 font-medium leading-relaxed">⚠️ {editErr}</div>
+              )}
             </div>
             <div className="flex gap-2 justify-end mt-4">
               <button onClick={() => setEditing(null)}
