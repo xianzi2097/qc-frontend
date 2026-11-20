@@ -173,7 +173,7 @@ export default function HomePage({ onLogin }: Props) {
         backgroundColor: 'var(--page-bg)',
         // D38：开始页纸纹背景铺满整屏（含侧边栏）；其他板块恢复纯色
         ...(section === 'overview' && {
-          backgroundImage: 'url(/bg2.webp)',   // 用户 4K 省图版（3840x2160 q100 304K）
+          backgroundImage: 'url(/bg3.webp)',   // 用户省图高模型版 bg3（3840x2160 q100）
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }),
