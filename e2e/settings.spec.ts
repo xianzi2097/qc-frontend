@@ -189,7 +189,7 @@ test.describe('M5b-1 设置域', () => {
     await page.goto('/');
 
     await page.locator('[data-tip*="更换头像"]').click();
-    await page.locator('.neo-modal .grid button').nth(1).click();
+    await page.locator('.avatar-modal .grid button').nth(1).click();
     await page.getByRole('button', { name: '保存' }).click();
 
     // 核心断言：V2 的 /auth/me 返回的 avatar_path 真的变了（乐观 localStorage 不算数）

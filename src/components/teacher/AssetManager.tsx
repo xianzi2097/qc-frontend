@@ -565,7 +565,7 @@ export default function AssetManager() {
                     <Hammer className="w-3.5 h-3.5" /> {publishing ? '渲染中…' : '保存并渲染'}
                   </button>
                 )}
-                {selected.format === 'ebook' && (
+                {selected.format === 'ebook' && !publishing && (
                   <span className={`text-xs ${(PUBLISH_STATE[publish.state || 'none']).cls}`}>
                     {publish.state === 'failed' && publish.message
                       ? `❌ 渲染失败：${publish.message}`

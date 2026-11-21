@@ -34,43 +34,35 @@ interface Props {
   onClose: () => void;
 }
 
+/** 预设头像选择 — 纸面卡片 + hairline 网格（杂志风，替代旧版新拟态） */
 export default function AvatarPicker({ currentAvatar, onSelect, onClose }: Props) {
   const [selected, setSelected] = useState(currentAvatar || '0');
 
   return (
     <div
-      className="fixed inset-0 flex items-center justify-center z-50"
-      style={{ background: 'rgba(232,237,242,0.7)', backdropFilter: 'blur(6px)' }}
+      className="fixed inset-0 flex items-center justify-center z-50 bg-black/25 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
-        className="neo-modal"
-        style={{ width: '28rem', maxWidth: '90vw', padding: '1.4rem 1.5rem 1.6rem' }}
+        className="avatar-modal bg-ed-paper border border-ed-line shadow-2xl w-[28rem] max-w-[90vw] p-8"
         onClick={e => e.stopPropagation()}
       >
-        {/* 顶部：左上方圆形关闭 + 右上保存 */}
-        <div className="flex items-center justify-between mb-3">
+        {/* 顶部：标题 + 关闭 */}
+        <div className="flex items-start justify-between mb-1">
+          <h2 className="ed-serif text-[1.6rem] font-bold text-ed-ink tracking-tight">更换头像</h2>
           <button
             onClick={onClose}
             title="关闭"
-            className="neo-close w-9 h-9"
+            className="p-1 -m-1 text-ed-muted hover:text-ed-ink transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4" />
-          </button>
-          <button
-            onClick={() => onSelect(selected)}
-            className="neo-btn font-bold"
-            style={{
-              background: 'linear-gradient(145deg, #f7c08b, #e8914a)',
-              color: '#fff',
-              borderColor: 'rgba(255,255,255,0.55)',
-            }}
-          >
-            保存
+            <X size={18} />
           </button>
         </div>
+        <p className="text-[0.68rem] text-ed-muted tracking-[0.25em] mb-6">
+          AVATAR · 选一个代表你
+        </p>
 
-        <div className="grid grid-cols-5 gap-3 neo-scrollbar" style={{ maxHeight: '17rem', overflowY: 'auto' }}>
+        <div className="grid grid-cols-5 gap-2.5 max-h-[17rem] overflow-y-auto pr-1">
           {AVATARS.map((a, i) => {
             const isSel = selected === String(i);
             return (
@@ -78,29 +70,37 @@ export default function AvatarPicker({ currentAvatar, onSelect, onClose }: Props
                 key={i}
                 onClick={() => setSelected(String(i))}
                 title={a.icon}
-                className="aspect-square rounded-2xl flex items-center justify-center transition-all duration-150"
-                style={{
-                  background: 'var(--neo-bg)',
-                  border: '1px solid rgba(255,255,255,0.5)',
-                  boxShadow: isSel
-                    ? '0 0 0 3px var(--neo-bg), 0 0 0 6px rgba(46,139,87,0.85), 4px 4px 8px var(--neo-shadow-dark), -4px -4px 8px var(--neo-shadow-light)'
-                    : '4px 4px 8px var(--neo-shadow-dark), -4px -4px 8px var(--neo-shadow-light)',
-                  transform: 'scale(0.85)',
-                  cursor: 'pointer',
-                }}
+                aria-pressed={isSel}
+                className={`aspect-square rounded-lg flex items-center justify-center transition-all duration-150 cursor-pointer border ${
+                  isSel
+                    ? 'border-brand bg-brand/10 shadow-[0_0_0_1px_var(--color-brand)]'
+                    : 'border-ed-line bg-white/60 hover:border-ed-ink/40'
+                }`}
               >
                 <span
-                  className={`w-12 h-12 rounded-full bg-gradient-to-br ${a.bg} flex items-center justify-center text-2xl select-none`}
-                  style={{
-                    boxShadow:
-                      '0 3px 6px rgba(0,0,0,0.25), inset -2px -3px 4px rgba(0,0,0,0.18), inset 2px 3px 4px rgba(255,255,255,0.25)',
-                  }}
+                  className={`w-10 h-10 rounded-full bg-gradient-to-br ${a.bg} flex items-center justify-center text-xl select-none`}
                 >
                   {a.icon}
                 </span>
               </button>
             );
           })}
+        </div>
+
+        {/* 底部：保存 */}
+        <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-ed-line">
+          <button
+            onClick={onClose}
+            className="px-4 py-2 text-xs tracking-[0.2em] text-ed-muted hover:text-ed-ink transition-colors cursor-pointer"
+          >
+            取消
+          </button>
+          <button
+            onClick={() => onSelect(selected)}
+            className="px-6 py-2 text-xs tracking-[0.2em] bg-ed-ink text-white hover:bg-brand transition-colors cursor-pointer"
+          >
+            保存
+          </button>
         </div>
       </div>
     </div>

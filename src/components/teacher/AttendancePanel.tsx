@@ -159,13 +159,13 @@ function EditSessionModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl w-[95vw] max-w-[1000px] min-w-0 max-h-[85vh] flex flex-col shadow-2xl relative"
+      <div className="bg-white border border-slate-300 rounded-2xl w-[95vw] max-w-[1000px] min-w-0 max-h-[85vh] flex flex-col shadow-2xl relative"
         onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-600">
-          <span className="text-sm text-white font-bold">课堂记录</span>
-          <button onClick={onClose} className="text-slate-400 hover:text-white p-1"><X size={18} /></button>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+          <span className="text-sm text-slate-900 font-bold">课堂记录</span>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-900 p-1"><X size={18} /></button>
         </div>
 
         <div className="flex-1 overflow-auto min-h-0 p-6 space-y-3">
@@ -183,17 +183,17 @@ function EditSessionModal({
                   setEditDate(newDate);
                 }
               }}
-              className="bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-sm text-slate-200 outline-none [color-scheme:dark]" />
-            <span className="text-xs text-slate-400 ml-2 shrink-0">本节课内容</span>
+              className="bg-white border border-slate-300 rounded px-3 py-1.5 text-sm text-slate-900 outline-none" />
+            <span className="text-xs text-slate-500 ml-2 shrink-0">本节课内容</span>
             <input type="text" value={lessonContent}
               onChange={e => setLessonContent(e.target.value)}
               placeholder="例如：循环结构"
-              className="flex-1 bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-sm text-slate-200 outline-none placeholder-slate-500" />
-            <span className="text-xs text-slate-400 ml-2 shrink-0">下节课计划</span>
+              className="flex-1 bg-white border border-slate-300 rounded px-3 py-1.5 text-sm text-slate-900 outline-none placeholder-slate-400" />
+            <span className="text-xs text-slate-500 ml-2 shrink-0">下节课计划</span>
             <input type="text" value={nextPlanContent}
               onChange={e => setNextPlanContent(e.target.value)}
               placeholder="例如：函数"
-              className="flex-1 bg-slate-800 border border-slate-700 rounded px-3 py-1.5 text-sm text-slate-200 outline-none placeholder-slate-500" />
+              className="flex-1 bg-white border border-slate-300 rounded px-3 py-1.5 text-sm text-slate-900 outline-none placeholder-slate-400" />
           </div>
 
           {/* 全部正常推进 + 保存 */}
@@ -203,7 +203,7 @@ function EditSessionModal({
               setEditStudents(prev => prev.map(s =>
                 ({ ...s, status: 'present', content: lessonContent || s.content, next_plan: nextPlanContent || s.next_plan })));
             }}
-              className="text-xs text-slate-300 bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 hover:bg-slate-700 flex items-center gap-1">
+              className="text-xs text-slate-700 bg-white border border-slate-300 rounded-lg px-3 py-1.5 hover:bg-slate-100 flex items-center gap-1">
               <Check size={14} /> 全部正常推进
             </button>
             <button onClick={() => {
@@ -221,7 +221,7 @@ function EditSessionModal({
                   onSave(editDate, filled);
                 }
               }} disabled={saving}
-              className="text-xs text-slate-300 bg-slate-800 border border-slate-700 rounded-lg px-4 py-1.5 hover:bg-slate-700 disabled:opacity-50">
+              className="text-xs text-black bg-brand-orange border border-brand-orange rounded-lg px-4 py-1.5 font-bold hover:opacity-90 disabled:opacity-50">
               {saving ? '保存中…' : '保存'}
             </button>
           </div>
@@ -239,7 +239,7 @@ function EditSessionModal({
               className="grid grid-cols-[auto_auto_1fr_1fr] gap-2 items-start rounded px-2 py-1">
               {/* 名字 + 正常推进 */}
               <div className="flex items-center gap-1 w-28 xl:w-40">
-                <span className="text-sm font-medium truncate text-white">
+                <span className="text-sm font-medium truncate text-slate-900">
                   {fmt(s.name, s.remark)}
                 </span>
                 <button onClick={() => {
@@ -247,7 +247,7 @@ function EditSessionModal({
                     i === idx ? { ...x, status: 'present', content: '正常推进', next_plan: '正常推进' } : x
                   ));
                 }}
-                  className="text-[10px] text-green-400/60 hover:text-green-400 ml-0.5 shrink-0" title="正常推进">
+                  className="text-[10px] text-emerald-600/70 hover:text-emerald-600 ml-0.5 shrink-0" title="正常推进">
                   推
                 </button>
               </div>
@@ -257,10 +257,10 @@ function EditSessionModal({
                   title={s.status === 'present' ? '出勤' : s.status === 'absent' ? '缺勤' : '休'}
                   className={`w-7 h-7 rounded-full flex items-center justify-center transition-all text-xs font-bold ${
                     s.status === 'present'
-                      ? 'bg-green-500/20 text-green-400 hover:bg-green-500/30'
+                      ? 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100'
                       : s.status === 'absent'
-                        ? 'bg-rose-500/20 text-rose-400 hover:bg-rose-500/30'
-                        : 'bg-slate-600/30 text-slate-400 hover:bg-slate-600/50'
+                        ? 'bg-rose-50 text-rose-600 hover:bg-rose-100'
+                        : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
                   }`}>
                   {s.status === 'present' ? <Check size={14} /> : s.status === 'absent' ? <X size={14} /> : '休'}
                 </button>
@@ -270,30 +270,30 @@ function EditSessionModal({
                 onChange={e => updateField(idx, 'content', e.target.value)}
                 onInput={e => { const el = e.currentTarget; el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }}
                 placeholder="学了什么…"
-                className="bg-slate-800 border border-slate-700 rounded px-2 py-1.5 text-sm text-slate-200 outline-none resize-none placeholder-slate-500 overflow-hidden" />
+                className="bg-white border border-slate-300 rounded px-2 py-1.5 text-sm text-slate-900 outline-none resize-none placeholder-slate-400 overflow-hidden" />
               {/* 下节课计划 */}
               <textarea rows={1} value={s.next_plan}
                 onChange={e => updateField(idx, 'next_plan', e.target.value)}
                 onInput={e => { const el = e.currentTarget; el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }}
                 placeholder="下节课计划…"
-                className="bg-slate-800 border border-slate-700 rounded px-2 py-1.5 text-sm text-slate-200 outline-none resize-none placeholder-slate-500 overflow-hidden" />
+                className="bg-white border border-slate-300 rounded px-2 py-1.5 text-sm text-slate-900 outline-none resize-none placeholder-slate-400 overflow-hidden" />
             </div>
           ))}
 
           {/* ── 临时学生 ── */}
-          <div className="border-t border-slate-600 pt-3 mt-4">
+          <div className="border-t border-slate-200 pt-3 mt-4">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs text-slate-400">临时学生</span>
-              <span className="text-[10px] text-slate-500">（不加入班级花名册，仅本次记录）</span>
+              <span className="text-xs text-slate-500">临时学生</span>
+              <span className="text-[10px] text-slate-400">（不加入班级花名册，仅本次记录）</span>
             </div>
             <div className="flex items-center gap-2">
               <input value={tempStudentName}
                 onChange={e => setTempStudentName(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') addTempStudent(); }}
                 placeholder="输入临时学生姓名"
-                className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 outline-none placeholder-slate-500" />
+                className="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900 outline-none placeholder-slate-400" />
               <button onClick={addTempStudent}
-                className="text-xs text-black px-3 py-1.5 rounded-lg font-bold bg-cyan-400">
+                className="text-xs text-black px-3 py-1.5 rounded-lg font-bold bg-brand-orange">
                 <Plus size={14} />
               </button>
             </div>
@@ -302,11 +302,11 @@ function EditSessionModal({
                 {editStudents.filter(s => s.remark === '临时').map((s, _i) => {
                   const origIdx = editStudents.findIndex(x => x.id === s.id);
                   return (
-                    <div key={s.id} className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-1.5">
-                      <span className="text-xs text-amber-300 font-medium">{s.name}</span>
-                      <span className="text-[10px] text-amber-500/60">临时</span>
+                    <div key={s.id} className="flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
+                      <span className="text-xs text-amber-700 font-medium">{s.name}</span>
+                      <span className="text-[10px] text-amber-600/70">临时</span>
                       <button onClick={() => removeTempStudent(origIdx)}
-                        className="ml-auto text-rose-400 hover:text-rose-300 p-0.5">
+                        className="ml-auto text-rose-500 hover:text-rose-700 p-0.5">
                         <X size={12} />
                       </button>
                     </div>
@@ -319,25 +319,25 @@ function EditSessionModal({
 
         {/* Toast 提示 */}
         {toast.show && (
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-700 border border-slate-500 rounded-lg px-4 py-2 text-xs text-slate-200 shadow-xl whitespace-nowrap animate-fadeIn">
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 bg-slate-800 border border-slate-600 rounded-lg px-4 py-2 text-xs text-white shadow-xl whitespace-nowrap animate-fadeIn">
             {toast.msg}
           </div>
         )}
 
         {/* 非上课日提醒 */}
         {showNonClassDay && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-            <div className="bg-slate-900 border border-slate-700 rounded-2xl w-[360px] p-6 shadow-2xl text-center">
-              <p className="text-sm text-white mb-2">今天非设定上课日</p>
-              <p className="text-xs text-slate-400 mb-1">
-                {pendingDate} 是 <span className="text-cyan-400 font-bold">{dateToWeekday(pendingDate)}</span>
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+            <div className="bg-white border border-slate-300 rounded-2xl w-[360px] p-6 shadow-2xl text-center">
+              <p className="text-sm text-slate-900 mb-2">今天非设定上课日</p>
+              <p className="text-xs text-slate-500 mb-1">
+                {pendingDate} 是 <span className="text-brand-orange font-bold">{dateToWeekday(pendingDate)}</span>
               </p>
-              <p className="text-xs text-slate-500 mb-4">请检查日期是否正确</p>
+              <p className="text-xs text-slate-400 mb-4">请检查日期是否正确</p>
               <div className="flex gap-2">
                 <button onClick={() => setShowNonClassDay(false)}
-                  className="flex-1 text-xs text-slate-400 bg-slate-800 rounded-lg py-2 hover:bg-slate-700">取消</button>
+                  className="flex-1 text-xs text-slate-600 bg-slate-100 rounded-lg py-2 hover:bg-slate-200">取消</button>
                 <button onClick={() => { setEditDate(pendingDate); setShowNonClassDay(false); }}
-                  className="flex-1 text-xs text-black bg-cyan-400 rounded-lg py-2 font-bold hover:bg-cyan-500">正确，继续</button>
+                  className="flex-1 text-xs text-black bg-brand-orange rounded-lg py-2 font-bold hover:opacity-90">正确，继续</button>
               </div>
             </div>
           </div>
@@ -688,10 +688,10 @@ export default function AttendancePanel() {
     return students.map(s => {
       const label = fmt(s.name, s.remark);
       if (s.status === 'present')
-        return <span key={s.id} className="text-green-400">{label}✅ </span>;
+        return <span key={s.id} className="text-emerald-600">{label}✅ </span>;
       if (s.status === 'off')
-        return <span key={s.id} className="text-slate-500">{label}休 </span>;
-      return <span key={s.id} className="text-rose-400">{label}❌ </span>;
+        return <span key={s.id} className="text-slate-400">{label}休 </span>;
+      return <span key={s.id} className="text-rose-600">{label}❌ </span>;
     });
   };
 
@@ -699,25 +699,25 @@ export default function AttendancePanel() {
 
   // ── 渲染 ──
   return (
-    <div className="flex h-full animate-fadeIn border border-slate-600 rounded-xl overflow-hidden">
+    <div className="flex h-full animate-fadeIn border border-slate-300 rounded-xl overflow-hidden bg-white">
       {/* 左侧：班级列表 */}
-      <div className="w-56 xl:w-80 bg-slate-900/80 border-r border-slate-600 flex flex-col flex-shrink-0">
-        <div className="h-12 border-b border-slate-600 flex items-center justify-between px-3">
-          <span className="text-sm text-slate-300 font-mono tracking-wider flex items-center gap-1.5">
-            <Users size={16} className="text-cyan-400" /> 班级
+      <div className="w-56 xl:w-80 bg-slate-50 border-r border-slate-200 flex flex-col flex-shrink-0">
+        <div className="h-12 border-b border-slate-200 flex items-center justify-between px-3">
+          <span className="text-sm text-slate-700 font-mono tracking-wider flex items-center gap-1.5">
+            <Users size={16} className="text-brand-orange" /> 班级
           </span>
           <button onClick={() => { setShowAddClass(true); setNewClassName(''); }}
-            className="text-slate-400 hover:text-cyan-400 p-1 rounded hover:bg-slate-800" title="新建班级">
+            className="text-slate-400 hover:text-brand-orange p-1 rounded hover:bg-slate-100" title="新建班级">
             <Plus size={16} />
           </button>
         </div>
 
         {showAddClass && (
-          <div className="px-3 py-2 border-b border-slate-600 space-y-1.5">
+          <div className="px-3 py-2 border-b border-slate-200 space-y-1.5">
             <input autoFocus value={newClassName} onChange={e => setNewClassName(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter') handleCreateClass(); if (e.key === 'Escape') setShowAddClass(false); }}
               placeholder="班级名称"
-              className="w-full bg-slate-800 text-sm text-slate-200 px-2 py-1.5 rounded outline-none border border-cyan-400" />
+              className="w-full bg-white text-sm text-slate-900 px-2 py-1.5 rounded outline-none border border-brand-orange" />
             {/* 上课日 */}
             <div>
               <span className="text-[10px] text-slate-500 block mb-1">上课日</span>
@@ -726,7 +726,7 @@ export default function AttendancePanel() {
                   <button key={d} onClick={() => {
                     setNewClassDays(prev => prev.includes(d) ? prev.filter(x => x !== d) : [...prev, d]);
                   }}
-                    className={`text-xs px-2 py-1 rounded ${newClassDays.includes(d) ? 'bg-cyan-400 text-black font-bold' : 'bg-slate-700 text-slate-300'}`}>
+                    className={`text-xs px-2 py-1 rounded ${newClassDays.includes(d) ? 'bg-brand-orange text-black font-bold' : 'bg-slate-100 text-slate-600'}`}>
                     {d}
                   </button>
                 ))}
@@ -736,45 +736,45 @@ export default function AttendancePanel() {
             <div className="flex gap-2">
               <input value={newClassTime} onChange={e => setNewClassTime(e.target.value)}
                 placeholder="时间（如 14:00-15:30）"
-                className="flex-1 bg-slate-800 text-xs text-slate-200 px-2 py-1.5 rounded outline-none border border-slate-700 placeholder-slate-500" />
+                className="flex-1 bg-white text-xs text-slate-900 px-2 py-1.5 rounded outline-none border border-slate-300 placeholder-slate-400" />
               <input value={newClassLocation} onChange={e => setNewClassLocation(e.target.value)}
                 placeholder="地点（如 301教室）"
-                className="flex-1 bg-slate-800 text-xs text-slate-200 px-2 py-1.5 rounded outline-none border border-slate-700 placeholder-slate-500" />
+                className="flex-1 bg-white text-xs text-slate-900 px-2 py-1.5 rounded outline-none border border-slate-300 placeholder-slate-400" />
             </div>
             <button onClick={handleCreateClass}
-              className="w-full text-xs text-black px-2 py-1.5 rounded font-bold bg-cyan-400">确定创建</button>
+              className="w-full text-xs text-black px-2 py-1.5 rounded font-bold bg-brand-orange">确定创建</button>
           </div>
         )}
 
         <div className="flex-1 overflow-y-auto py-1">
           {classes.length === 0 ? (
-            <div className="p-4 text-sm text-slate-300 text-center">
+            <div className="p-4 text-sm text-slate-500 text-center">
               还没有班级<br />
               <button onClick={() => { setShowAddClass(true); setNewClassName(''); }}
-                className="text-cyan-400 hover:underline mt-1">创建第一个</button>
+                className="text-brand-orange hover:underline mt-1">创建第一个</button>
             </div>
           ) : classes.map(c => (
             <div key={c.name}
               onClick={() => { setSelectedClass(c); setCurrentMonth(getCurrentMonth()); }}
               className={`group flex items-center justify-between px-3 py-2 cursor-pointer ${
                 selectedClass?.name === c.name
-                  ? 'bg-cyan-400/10 border-l-2 border-cyan-400 text-white'
-                  : 'border-l-2 border-transparent text-slate-400 hover:bg-slate-800/60'
+                  ? 'bg-brand-orange/10 border-l-2 border-brand-orange text-slate-900'
+                  : 'border-l-2 border-transparent text-slate-600 hover:bg-slate-100'
               }`}>
               <div className="flex items-center gap-2 min-w-0">
                 <span className="text-sm truncate">{c.name}</span>
-                <span className="text-xs text-slate-400">{c.students.length}人</span>
+                <span className="text-xs text-slate-500">{c.students.length}人</span>
                 {c.schedule?.days && c.schedule.days.length > 0 && (
-                  <span className="text-[10px] text-slate-500 hidden xl:inline">{c.schedule.days.join('/')}</span>
+                  <span className="text-[10px] text-slate-400 hidden xl:inline">{c.schedule.days.join('/')}</span>
                 )}
               </div>
               <div className="flex items-center gap-0.5">
                 <button onClick={(e) => { e.stopPropagation(); openEditClassSchedule(c); }}
-                  className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-cyan-400 p-0.5" title="排课">
+                  className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-brand-orange p-0.5" title="排课">
                   <CalendarDays size={14} />
                 </button>
                 <button onClick={(e) => { e.stopPropagation(); handleDeleteClass(c); }}
-                  className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-rose-400 p-0.5" title="删除">
+                  className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-rose-500 p-0.5" title="删除">
                   <Trash2 size={14} />
                 </button>
               </div>
@@ -783,22 +783,22 @@ export default function AttendancePanel() {
         </div>
 
         {/* 垃圾桶入口 */}
-        <div className="border-t border-slate-600 p-2 mt-auto">
+        <div className="border-t border-slate-200 p-2 mt-auto">
           <button onClick={() => { loadTrash(); setShowTrash(true); }}
-            className="flex items-center gap-2 w-full px-3 py-2 rounded-lg text-xs text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors">
+            className="flex items-center gap-2 w-full px-3 py-2 rounded-lg text-xs text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors">
             <Trash2 size={14} /> 垃圾桶
           </button>
         </div>
       </div>
 
       {/* 右侧：课堂记录 */}
-      <div className="flex-1 flex flex-col bg-slate-950 overflow-hidden">
+      <div className="flex-1 flex flex-col bg-white overflow-hidden">
         {selectedClass ? (
           <>
             {/* 标题栏 */}
-            <div className="h-12 border-b border-slate-600 flex items-center justify-between px-4 flex-shrink-0">
+            <div className="h-12 border-b border-slate-200 flex items-center justify-between px-4 flex-shrink-0">
               <div className="flex items-center gap-2">
-                <span className="text-sm text-slate-300 font-mono">{selectedClass.name}</span>
+                <span className="text-sm text-slate-800 font-mono">{selectedClass.name}</span>
                 {selectedClass.schedule?.days && selectedClass.schedule.days.length > 0 && (
                   <span className="text-[10px] text-slate-500">
                     {selectedClass.schedule.days.join('/')}
@@ -807,20 +807,20 @@ export default function AttendancePanel() {
                   </span>
                 )}
                 <button onClick={() => setShowStudentList(!showStudentList)}
-                  className="text-xs text-slate-500 hover:text-cyan-400">
+                  className="text-xs text-slate-500 hover:text-brand-orange">
                   {selectedClass.students.length}名学生 ▾
                 </button>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] text-slate-500 bg-slate-800 rounded px-2 py-1">
+                <span className="text-[10px] text-slate-500 bg-slate-100 rounded px-2 py-1">
                   今日 {getTodayWeekday()}
                 </span>
                 <button onClick={openNewSession}
-                  className="text-xs text-black px-4 py-1.5 rounded-lg font-bold flex items-center gap-1 bg-cyan-400">
+                  className="text-xs text-black px-4 py-1.5 rounded-lg font-bold flex items-center gap-1 bg-brand-orange">
                   <Check size={14} /> 点名
                 </button>
                 <button onClick={() => { setShowAddStudent(true); setNewStudentName(''); }}
-                  className="text-xs text-cyan-400 hover:text-white flex items-center gap-1">
+                  className="text-xs text-brand-orange hover:text-amber-600 flex items-center gap-1">
                   <Plus size={14} /> 添加学生
                 </button>
               </div>
@@ -828,40 +828,40 @@ export default function AttendancePanel() {
 
             {/* 添加学生表单 */}
             {showAddStudent && (
-              <div className="px-4 py-2 border-b border-slate-600 bg-slate-900/50">
+              <div className="px-4 py-2 border-b border-slate-200 bg-slate-50">
                 <div className="flex items-center gap-2">
                   <input autoFocus value={newStudentName} onChange={e => setNewStudentName(e.target.value)}
                     onKeyDown={e => { if (e.key === 'Enter') startAddStudent(); if (e.key === 'Escape') setShowAddStudent(false); }}
                     placeholder="学生姓名"
-                    className="bg-slate-800 text-sm text-slate-200 px-3 py-1.5 rounded outline-none border border-slate-700 w-48" />
+                    className="bg-white text-sm text-slate-900 px-3 py-1.5 rounded outline-none border border-slate-300 w-48" />
                   <button onClick={startAddStudent}
-                    className="text-xs text-black px-3 py-1.5 rounded font-bold bg-cyan-400">添加</button>
+                    className="text-xs text-black px-3 py-1.5 rounded font-bold bg-brand-orange">添加</button>
                   <button onClick={() => { setShowAddStudent(false); setAddError(''); }}
-                    className="text-xs text-slate-400 px-2 py-1.5 rounded hover:bg-slate-800">取消</button>
+                    className="text-xs text-slate-500 px-2 py-1.5 rounded hover:bg-slate-100">取消</button>
                 </div>
                 {addError && (
-                  <div className="text-xs text-rose-400 mt-1">{addError}</div>
+                  <div className="text-xs text-rose-600 mt-1">{addError}</div>
                 )}
               </div>
             )}
 
             {/* 学生列表管理 */}
             {showStudentList && selectedClass && (
-              <div className="px-4 py-2 border-b border-slate-600 bg-slate-900/50">
+              <div className="px-4 py-2 border-b border-slate-200 bg-slate-50">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs text-slate-400">班级学生名单</span>
+                  <span className="text-xs text-slate-500">班级学生名单</span>
                   <button onClick={() => setShowStudentList(false)}
-                    className="text-xs text-slate-500 hover:text-white">关闭</button>
+                    className="text-xs text-slate-500 hover:text-slate-900">关闭</button>
                 </div>
                 <div className="space-y-1 max-h-48 overflow-y-auto">
                   {selectedClass.students.map(s => (
-                    <div key={s.id} className="flex items-center justify-between bg-slate-800/40 rounded-lg px-3 py-1.5">
+                    <div key={s.id} className="flex items-center justify-between bg-white border border-slate-200 rounded-lg px-3 py-1.5">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-xs text-slate-300 truncate">{s.name}{s.remark ? ` (${s.remark})` : ''}</span>
+                        <span className="text-xs text-slate-700 truncate">{s.name}{s.remark ? ` (${s.remark})` : ''}</span>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
                         <button onClick={() => handleRemoveStudent(s.id)}
-                          className="text-rose-400/60 hover:text-rose-400 text-xs">移除</button>
+                          className="text-rose-500 hover:text-rose-700 text-xs">移除</button>
                       </div>
                     </div>
                   ))}
@@ -873,32 +873,32 @@ export default function AttendancePanel() {
             {dupCheck.showDialog && (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
                 onClick={e => { if (e.target === e.currentTarget) setDupCheck({ matches: [], showDialog: false }); }}>
-                <div className="bg-slate-900 border border-slate-700 rounded-2xl w-[460px] p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
-                  <h3 className="text-sm text-white font-bold mb-4">发现同名「{newStudentName}」</h3>
+                <div className="bg-white border border-slate-300 rounded-2xl w-[460px] p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
+                  <h3 className="text-sm text-slate-900 font-bold mb-4">发现同名「{newStudentName}」</h3>
                   {dupCheck.matches.map(m => (
-                    <div key={m.student_id} className="text-xs text-slate-400 mb-3">
+                    <div key={m.student_id} className="text-xs text-slate-500 mb-3">
                       在「{m.class_name}」{m.remark ? `(${m.remark})` : ''}
                     </div>
                   ))}
                   <div className="space-y-3 mt-4">
                     <button onClick={() => addStudentDirect(dupCheck.matches[0].student_id)}
-                      className="w-full text-xs text-green-400 bg-green-500/10 border border-green-500/30 rounded-lg px-4 py-2.5 hover:bg-green-500/20 text-left">
+                      className="w-full text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-4 py-2.5 hover:bg-emerald-100 text-left">
                       是同一个学生，跨班共享
                     </button>
-                    <div className="border-t border-slate-700 pt-3">
-                      <p className="text-xs text-slate-400 mb-2">不是同一个人，输入区分名（如「小明(1)」）：</p>
+                    <div className="border-t border-slate-200 pt-3">
+                      <p className="text-xs text-slate-500 mb-2">不是同一个人，输入区分名（如「小明(1)」）：</p>
                       <input value={renameValue} onChange={e => setRenameValue(e.target.value)}
                         placeholder={`如 ${newStudentName}(1)`}
-                        className="w-full bg-slate-800 text-sm text-slate-200 px-3 py-2 rounded outline-none border border-slate-700" />
+                        className="w-full bg-white text-sm text-slate-900 px-3 py-2 rounded outline-none border border-slate-300" />
                       <button onClick={() => addStudentWithNew(renameValue)}
                         disabled={!renameValue.trim() || renameValue.trim() === newStudentName}
-                        className="w-full text-xs text-black bg-amber-400 rounded-lg px-4 py-2.5 font-bold mt-3 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed">
+                        className="w-full text-xs text-black bg-brand-orange rounded-lg px-4 py-2.5 font-bold mt-3 hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed">
                         确定，新建学生
                       </button>
                     </div>
                   </div>
                   <button onClick={() => { setDupCheck({ matches: [], showDialog: false }); setRenameValue(''); }}
-                    className="w-full text-xs text-slate-400 mt-2 py-2 hover:text-white">取消</button>
+                    className="w-full text-xs text-slate-500 mt-2 py-2 hover:text-slate-900">取消</button>
                 </div>
               </div>
             )}
@@ -909,14 +909,14 @@ export default function AttendancePanel() {
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <button onClick={() => setCurrentMonth(prevMonth(currentMonth))}
-                    className="text-slate-400 hover:text-white p-1">
+                    className="text-slate-400 hover:text-slate-900 p-1">
                     <ChevronLeft size={18} />
                   </button>
-                  <span className="text-sm text-white font-mono">
+                  <span className="text-sm text-slate-900 font-mono">
                     {currentMonth} {MONTH_NAMES[currentMonth.slice(5, 7)]}
                   </span>
                   <button onClick={() => setCurrentMonth(nextMonth(currentMonth))}
-                    className="text-slate-400 hover:text-white p-1">
+                    className="text-slate-400 hover:text-slate-900 p-1">
                     <ChevronRight size={18} />
                   </button>
                 </div>
@@ -925,11 +925,11 @@ export default function AttendancePanel() {
               {/* 本月统计 */}
               {sessions.length > 0 && (
                 <div className="grid grid-cols-3 gap-3 mb-4">
-                  <div className="bg-slate-900/60 border border-slate-600 rounded-xl p-4 text-center transition-all duration-300 hover:border-cyan-400/30 hover:translate-y-[-2px]">
-                    <div className="text-2xl text-cyan-400 font-bold font-mono">{sessions.length}</div>
-                    <div className="text-xs text-slate-400 mt-1">本月课时</div>
+                  <div className="bg-white border border-slate-200 rounded-xl p-4 text-center transition-all duration-300 hover:border-brand-orange/40 hover:translate-y-[-2px]">
+                    <div className="text-2xl text-brand-orange font-bold font-mono">{sessions.length}</div>
+                    <div className="text-xs text-slate-500 mt-1">本月课时</div>
                   </div>
-                  <div className="bg-slate-900/60 border border-slate-600 rounded-xl p-4 text-center transition-all duration-300 hover:border-green-400/30 hover:translate-y-[-2px]">
+                  <div className="bg-white border border-slate-200 rounded-xl p-4 text-center transition-all duration-300 hover:border-emerald-400/40 hover:translate-y-[-2px]">
                     {(() => {
                       const present = sessions.reduce((sum, s) => sum + s.students.filter(x => x.status === 'present').length, 0);
                       const absent = sessions.reduce((sum, s) => sum + s.students.filter(x => x.status === 'absent').length, 0);
@@ -937,19 +937,19 @@ export default function AttendancePanel() {
                       const rate = effective > 0 ? Math.round(present / effective * 100) : 0;
                       return (
                         <>
-                          <div className="text-2xl text-green-400 font-bold font-mono">{rate}%</div>
-                          <div className="text-xs text-slate-400 mt-1">出勤率</div>
+                          <div className="text-2xl text-emerald-600 font-bold font-mono">{rate}%</div>
+                          <div className="text-xs text-slate-500 mt-1">出勤率</div>
                         </>
                       );
                     })()}
                   </div>
-                  <div className="bg-slate-900/60 border border-slate-600 rounded-xl p-4 text-center transition-all duration-300 hover:border-rose-400/30 hover:translate-y-[-2px]">
+                  <div className="bg-white border border-slate-200 rounded-xl p-4 text-center transition-all duration-300 hover:border-rose-400/40 hover:translate-y-[-2px]">
                     {(() => {
                       const absent = sessions.reduce((sum, s) => sum + s.students.filter(x => x.status === 'absent').length, 0);
                       return (
                         <>
-                          <div className="text-2xl text-rose-400 font-bold font-mono">{absent}</div>
-                          <div className="text-xs text-slate-400 mt-1">缺勤人次</div>
+                          <div className="text-2xl text-rose-600 font-bold font-mono">{absent}</div>
+                          <div className="text-xs text-slate-500 mt-1">缺勤人次</div>
                         </>
                       );
                     })()}
@@ -965,23 +965,23 @@ export default function AttendancePanel() {
                   <Users size={48} className="mx-auto mb-3 opacity-30" />
                   <p className="text-sm mb-2">本月还没有课堂记录</p>
                   <button onClick={openNewSession}
-                    className="text-xs text-cyan-400 hover:text-white">+ 新建第一条记录</button>
+                    className="text-xs text-brand-orange hover:text-amber-600">+ 新建第一条记录</button>
                 </div>
               ) : (
                 <div className="space-y-2">
                   {sessions.map(s => (
                     <div key={s.date}
-                      className="bg-slate-900/50 border border-slate-600 rounded-xl p-4 hover:border-cyan-400/30 transition-all duration-300 group cursor-pointer hover:translate-y-[-2px]"
+                      className="bg-white border border-slate-200 rounded-xl p-4 hover:border-brand-orange/40 transition-all duration-300 group cursor-pointer hover:translate-y-[-2px]"
                       onClick={() => openEditSession(s)}>
                       <div className="flex items-start justify-between">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-2">
-                            <span className="text-sm text-white font-mono">{s.date}</span>
-                            <span className="text-xs text-cyan-400">
+                            <span className="text-sm text-slate-900 font-mono">{s.date}</span>
+                            <span className="text-xs text-brand-orange">
                               {s.students.filter(x => x.status === 'present').length}/{s.students.filter(x => x.status !== 'off').length} 出勤
                             </span>
                           </div>
-                          <div className="text-xs text-slate-300 flex flex-wrap gap-x-3 gap-y-1">
+                          <div className="text-xs text-slate-700 flex flex-wrap gap-x-3 gap-y-1">
                             {attendanceSummary(s.students)}
                           </div>
                           {s.students.filter(x => x.content).length > 0 && (
@@ -992,9 +992,9 @@ export default function AttendancePanel() {
                         </div>
                         <div className="flex items-center gap-1 ml-3 shrink-0 opacity-0 group-hover:opacity-100">
                           <button onClick={(e) => { e.stopPropagation(); openEditSession(s); }}
-                            className="text-slate-400 hover:text-cyan-400 p-1"><Pencil size={14} /></button>
+                            className="text-slate-400 hover:text-brand-orange p-1"><Pencil size={14} /></button>
                           <button onClick={(e) => { e.stopPropagation(); handleDeleteSession(s.date); }}
-                            className="text-slate-400 hover:text-rose-400 p-1"><Trash2 size={14} /></button>
+                            className="text-slate-400 hover:text-rose-500 p-1"><Trash2 size={14} /></button>
                         </div>
                       </div>
                     </div>
@@ -1004,10 +1004,10 @@ export default function AttendancePanel() {
             </div>
           </>
         ) : (
-          <div className="flex-1 flex items-center justify-center text-slate-500">
+          <div className="flex-1 flex items-center justify-center text-slate-400">
             <div className="text-center">
               <Users size={64} className="mx-auto mb-4 opacity-30" />
-              <p className="text-lg mb-2">选择左侧班级查看课堂记录</p>
+              <p className="text-lg mb-2 text-slate-500">选择左侧班级查看课堂记录</p>
               <p className="text-sm text-slate-400">或者创建一个新班级</p>
             </div>
           </div>
@@ -1030,33 +1030,33 @@ export default function AttendancePanel() {
       {showTrash && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
           onClick={e => { if (e.target === e.currentTarget) setShowTrash(false); }}>
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl w-[70vw] max-w-[600px] min-w-[400px] max-h-[70vh] flex flex-col shadow-2xl" onClick={e => e.stopPropagation()}>
-              <div className="flex items-center justify-between px-6 py-4 border-b border-slate-600">
-              <span className="text-sm text-white font-bold flex items-center gap-2"><Trash2 size={16} /> 垃圾桶</span>
-              <button onClick={() => setShowTrash(false)} className="text-slate-400 hover:text-white p-1"><X size={18} /></button>
+          <div className="bg-white border border-slate-300 rounded-2xl w-[70vw] max-w-[600px] min-w-[400px] max-h-[70vh] flex flex-col shadow-2xl" onClick={e => e.stopPropagation()}>
+              <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+              <span className="text-sm text-slate-900 font-bold flex items-center gap-2"><Trash2 size={16} /> 垃圾桶</span>
+              <button onClick={() => setShowTrash(false)} className="text-slate-400 hover:text-slate-900 p-1"><X size={18} /></button>
             </div>
             <div className="flex-1 overflow-auto p-4 space-y-2">
               {trashItems.length === 0 ? (
                 <div className="text-center py-8 text-slate-500 text-sm">回收站为空</div>
               ) : trashItems.map(t => (
-                <div key={t.id} className="bg-slate-800/40 border border-slate-700 rounded-xl p-4">
+                <div key={t.id} className="bg-slate-50 border border-slate-200 rounded-xl p-4">
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-sm">{t.type === 'class' ? '📋' : t.type === 'course' ? '📚' : '👤'}</span>
-                        <span className="text-sm text-white">{t.name}</span>
+                        <span className="text-sm text-slate-900">{t.name}</span>
                         <span className="text-xs text-slate-500">{t.type === 'class' ? '班级' : t.type === 'course' ? '课程' : '用户'}</span>
                       </div>
-                      <span className="text-xs text-slate-500 ml-6">删除于 {t.deleted_at?.slice(0, 10)}</span>
+                      <span className="text-xs text-slate-400 ml-6">删除于 {t.deleted_at?.slice(0, 10)}</span>
                     </div>
                     <div className="flex items-center gap-1">
                       <button onClick={() => handleRestoreClass(t.id)}
-                        className="text-xs text-green-400 bg-green-500/10 border border-green-500/30 rounded-lg px-3 py-1.5 hover:bg-green-500/20 flex items-center gap-1">
+                        className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5 hover:bg-emerald-100 flex items-center gap-1">
                         <RotateCcw size={12} /> 恢复
                       </button>
                       {role === 'admin' && (
                         <button onClick={() => handlePermanentDelete(t)}
-                          className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-1.5 hover:bg-rose-500/20">
+                          className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-1.5 hover:bg-rose-100">
                           永久删除
                         </button>
                       )}
@@ -1073,9 +1073,9 @@ export default function AttendancePanel() {
       {showEditClass && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
           onClick={e => { if (e.target === e.currentTarget) setShowEditClass(false); }}>
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl w-[420px] p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
-            <h3 className="text-sm text-white font-bold mb-4 flex items-center gap-2">
-              <CalendarDays size={16} className="text-cyan-400" /> 排课 - {editClassName}
+          <div className="bg-white border border-slate-300 rounded-2xl w-[420px] p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
+            <h3 className="text-sm text-slate-900 font-bold mb-4 flex items-center gap-2">
+              <CalendarDays size={16} className="text-brand-orange" /> 排课 - {editClassName}
             </h3>
             <div className="space-y-3">
               <div>
@@ -1085,7 +1085,7 @@ export default function AttendancePanel() {
                     <button key={d} onClick={() => {
                       setEditClassDays(prev => prev.includes(d) ? prev.filter(x => x !== d) : [...prev, d]);
                     }}
-                      className={`text-xs px-2.5 py-1 rounded ${editClassDays.includes(d) ? 'bg-cyan-400 text-black font-bold' : 'bg-slate-700 text-slate-300'}`}>
+                      className={`text-xs px-2.5 py-1 rounded ${editClassDays.includes(d) ? 'bg-brand-orange text-black font-bold' : 'bg-slate-100 text-slate-600'}`}>
                       {d}
                     </button>
                   ))}
@@ -1094,16 +1094,16 @@ export default function AttendancePanel() {
               <div className="flex gap-2">
                 <input value={editClassTime} onChange={e => setEditClassTime(e.target.value)}
                   placeholder="上课时间（如 14:00-15:30）"
-                  className="flex-1 bg-slate-800 text-xs text-slate-200 px-3 py-2 rounded outline-none border border-slate-700 placeholder-slate-500" />
+                  className="flex-1 bg-white text-xs text-slate-900 px-3 py-2 rounded outline-none border border-slate-300 placeholder-slate-400" />
                 <input value={editClassLocation} onChange={e => setEditClassLocation(e.target.value)}
                   placeholder="上课地点（如 301教室）"
-                  className="flex-1 bg-slate-800 text-xs text-slate-200 px-3 py-2 rounded outline-none border border-slate-700 placeholder-slate-500" />
+                  className="flex-1 bg-white text-xs text-slate-900 px-3 py-2 rounded outline-none border border-slate-300 placeholder-slate-400" />
               </div>
               <div className="flex gap-2 pt-2">
                 <button onClick={() => setShowEditClass(false)}
-                  className="flex-1 text-xs text-slate-400 bg-slate-800 rounded-lg py-2 hover:bg-slate-700">取消</button>
+                  className="flex-1 text-xs text-slate-600 bg-slate-100 rounded-lg py-2 hover:bg-slate-200">取消</button>
                 <button onClick={handleUpdateClass}
-                  className="flex-1 text-xs text-black bg-cyan-400 rounded-lg py-2 font-bold hover:bg-cyan-500">保存</button>
+                  className="flex-1 text-xs text-black bg-brand-orange rounded-lg py-2 font-bold hover:opacity-90">保存</button>
               </div>
             </div>
           </div>
