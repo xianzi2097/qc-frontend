@@ -14,7 +14,7 @@ export default function StudentSubmissions() {
   return (
     <div className="space-y-4">
       <p className="text-xs text-slate-500 leading-relaxed">
-        学生在 Scratch <b className="text-slate-700">右上角机位码角标</b> 点一下即提交（一码一行只留最新）；
+        学生在 Scratch <b className="text-slate-700">左上角机位码按钮</b> 点一下即提交（一码一行只留最新）；
         本页 5 秒自动刷新，点「查看」在新标签页打开只读代码，不影响你当前页面。
       </p>
 
@@ -27,7 +27,7 @@ export default function StudentSubmissions() {
       {items.length === 0 && !offline && (
         <div className="flex flex-col items-center justify-center gap-3 py-16 bg-white border-dashed border-slate-300 border rounded-2xl text-slate-400">
           <Inbox size={40} />
-          <p className="text-sm">还没有学生提交——看到好代码，让学生点一下角标</p>
+            <p className="text-sm">还没有学生提交——看到好代码，让 学生点一下按钮</p>
         </div>
       )}
 
