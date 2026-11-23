@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import {
-  Terminal, Users, Cpu, LogOut, Mail, Calendar, BookOpen, Home, KeyRound, UserPlus, Code2,
+  Terminal, Users, Cpu, LogOut, Mail, Calendar, BookOpen, Home, KeyRound, UserPlus,
 } from 'lucide-react';
 import { getAvatarCfg } from '../ui/AvatarPicker';
 import ChangePasswordDialog from '../ui/ChangePassword';
 import NewAccountCard from '../ui/NewAccountCard';
 import TeacherDashboard from './TeacherDashboard';
-import { useSubmissionFeed } from '../../lib/submissions';
 
 interface Props {
   username: string;
@@ -18,7 +17,6 @@ export default function TeacherDashboardWithSidebar({ username, role, logout }: 
   const [activeTab, setActiveTab] = useState('dashboard');
   const [showPwd, setShowPwd] = useState(false);
   const [showNewStudent, setShowNewStudent] = useState(false);   // 侧栏「新建学生」直达卡片（2026-10-12）
-  const { newCount } = useSubmissionFeed();                      // 学生提交红点（5s 轮询，同邮箱套路）
 
   return (
     <div className="flex h-screen bg-slate-100 text-slate-900 font-sans selection:bg-geek-green selection:text-black">
@@ -66,24 +64,6 @@ export default function TeacherDashboardWithSidebar({ username, role, logout }: 
               }`}
             >
               <Users size={18} /> 班级管理
-            </button>
-            <button
-              onClick={() => setActiveTab('submissions')}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
-                activeTab === 'submissions'
-                  ? 'bg-geek-green text-black font-bold shadow-[0_0_20px_rgba(16,185,129,0.3)]'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
-            >
-              <span className="relative">
-                <Code2 size={18} />
-                {newCount > 0 && activeTab !== 'submissions' && (
-                  <span className="absolute -top-1.5 -right-1.5 min-w-[1rem] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-[0_0_6px_rgba(244,63,94,0.6)]">
-                    {newCount > 9 ? '9+' : newCount}
-                  </span>
-                )}
-              </span>
-              学生提交
             </button>
             <button
               onClick={() => setActiveTab('messages')}

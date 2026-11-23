@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
-import { Users, Award, Terminal, GraduationCap, Calendar, Mail, Code2 } from 'lucide-react';
+import { Users, Award, Terminal, GraduationCap, Calendar, Mail } from 'lucide-react';
 import { useTeacherData } from '../../lib/useTeacherData';
 import ErrorBoundary from '../ui/ErrorBoundary';
 import AttendancePanel from './AttendancePanel';
 import SendMessagePanel from './SendMessagePanel';
 import ClassManager from './ClassManager';
 import AssetManager from './AssetManager';
-import StudentSubmissions from './StudentSubmissions';
 
 interface TeacherDashboardProps {
   activeTab: string;
@@ -95,25 +94,6 @@ export default function TeacherDashboard({ activeTab }: TeacherDashboardProps) {
             </div>
           </div>
         </div>
-      </div>
-    );
-  }
-
-  // ── 学生机位提交（死库存：点角标交 sb3，老师列表/新页查看） ──
-  if (activeTab === 'submissions') {
-    return (
-      <div className="h-full flex flex-col space-y-3 animate-fadeIn">
-        <div className="flex items-center justify-between px-1">
-          <h2 className="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-            <Code2 className="text-brand-orange" size={20} /> 学生提交
-          </h2>
-          <span className="text-xs bg-white border border-slate-300 px-3 py-1 rounded-full text-slate-600 font-mono">
-            只留最新 · 5s 自动刷新
-          </span>
-        </div>
-        <ErrorBoundary label="学生提交">
-          <StudentSubmissions />
-        </ErrorBoundary>
       </div>
     );
   }
