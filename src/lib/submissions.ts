@@ -28,9 +28,9 @@ export function loadSubmissions(): Promise<SubmissionRow[]> {
   return apiV2<{ items: SubmissionRow[] }>('/api/scratch-codes').then((d) => d.items);
 }
 
-/** 新标签页只读打开（blocks-only + ?code=，不动老师当前页面） */
+/** 新标签页打开完整 GUI（index.html + ?code=，载入学生 sb3；不动老师当前页面） */
 export function openSubmission(code: string): void {
-  window.open(`/Scratch/blocks-only.html?code=${encodeURIComponent(code)}`, '_blank');
+  window.open(`/Scratch/index.html?code=${encodeURIComponent(code)}`, '_blank');
 }
 
 /** 红点计数：比本机 lastSeen 更新的提交数（空串 = 从没见过，全算新） */
