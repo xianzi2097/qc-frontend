@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { BookOpen, Clock, ExternalLink, Palette } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock, ExternalLink, Palette } from 'lucide-react';
 import { NAV } from './SideBar';
 import type { HomeSection } from './SideBar';
 import { fetchUserSettings, updateUserSettings } from '../../lib/api';
@@ -56,16 +56,16 @@ const TILE_GROUPS: { title: string; layout: string; items: { id: HomeSection; de
 /** 板块 → 图标/文案（复用侧边栏 NAV，保证两处永远一致） */
 const NAV_MAP = new Map<HomeSection, (typeof NAV)[number]>(NAV.map(n => [n.id, n]));
 
-/** 磁贴图标底色，按板块区分 */
+/** 磁贴图标渐变底色，按板块区分（白图标 + 彩色渐变，活泼风） */
 const TILE_BG: Record<string, string> = {
-  books: 'bg-emerald-50 text-emerald-600',
-  courses: 'bg-brand-50 text-brand',
-  resources: 'bg-amber-50 text-amber-600',
-  docs: 'bg-indigo-50 text-indigo-600',
-  scratch: 'bg-orange-50 text-orange-600',
-  compiler: 'bg-cyan-50 text-cyan-600',
-  'html-sandbox': 'bg-blue-50 text-blue-600',
-  downloads: 'bg-purple-50 text-purple-600',
+  books: 'bg-linear-to-br from-emerald-400 to-emerald-600',
+  courses: 'bg-linear-to-br from-brand-400 to-brand-600',
+  resources: 'bg-linear-to-br from-amber-400 to-amber-600',
+  docs: 'bg-linear-to-br from-indigo-400 to-indigo-600',
+  scratch: 'bg-linear-to-br from-orange-400 to-orange-600',
+  compiler: 'bg-linear-to-br from-cyan-400 to-cyan-600',
+  'html-sandbox': 'bg-linear-to-br from-blue-400 to-blue-600',
+  downloads: 'bg-linear-to-br from-purple-400 to-purple-600',
 };
 
 export default function Overview({ onGoSection, recentOpens, onOpenRecent, courses, onOpenCourse }: Props) {
@@ -289,10 +289,13 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
                   <button
                     key={c.id}
                     onClick={() => onOpenCourse(c)}
-                    className="group flex items-center gap-3 p-4 rounded-xl border border-ed-line bg-card shadow-sm hover:border-brand hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer text-left"
+                    className="group flex items-center gap-3.5 p-4 rounded-2xl border border-ed-line bg-card shadow-sm transition-all duration-200 ease-out hover:border-brand/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand/10 active:scale-[0.98] cursor-pointer text-left"
                   >
-                    <span className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${color}1a`, color }}>
-                      <CIcon className="w-5 h-5" strokeWidth={1.8} />
+                    <span
+                      className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-white shadow-sm transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6"
+                      style={{ background: `linear-gradient(135deg, ${color}, ${color}b3)` }}
+                    >
+                      <CIcon className="w-5 h-5" strokeWidth={2} />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="text-[0.95rem] font-semibold text-ed-ink truncate">{c.name}</div>
@@ -322,14 +325,14 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
                   <button
                     key={id}
                     onClick={() => onGoSection(id)}
-                    className="group relative flex items-center gap-3 p-4 rounded-xl border border-ed-line bg-card shadow-sm hover:border-brand hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer text-left"
+                    className="group relative flex items-center gap-3.5 p-4 rounded-2xl border border-ed-line bg-card shadow-sm transition-all duration-200 ease-out hover:border-brand/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand/10 active:scale-[0.98] cursor-pointer text-left"
                   >
                     {/* 外链项（scratch/站点维基）：右上角外链标志 */}
                     {(id === 'scratch' || id === 'docs') && (
-                      <ExternalLink className="absolute top-2.5 right-2.5 w-3.5 h-3.5 text-ed-muted opacity-40" />
+                      <ExternalLink className="absolute top-3 right-3 w-3.5 h-3.5 text-ed-muted opacity-40" />
                     )}
-                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${TILE_BG[id] ?? 'bg-brand-50 text-brand'}`}>
-                      <Icon className="w-5 h-5" strokeWidth={1.8} />
+                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 text-white shadow-sm transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6 ${TILE_BG[id] ?? 'bg-linear-to-br from-brand-400 to-brand-600'}`}>
+                      <Icon className="w-5 h-5" strokeWidth={2} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
@@ -337,6 +340,10 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
                       </div>
                       <div className="text-[0.78rem] text-ed-muted truncate mt-0.5">{desc}</div>
                     </div>
+                    {/* 非外链项：悬停箭头滑入 */}
+                    {id !== 'scratch' && id !== 'docs' && (
+                      <ArrowRight className="w-4 h-4 text-ed-muted opacity-0 -translate-x-1.5 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
+                    )}
                   </button>
                 );
               })}
