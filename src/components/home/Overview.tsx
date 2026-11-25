@@ -151,7 +151,8 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
     <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
       {/* ── 顶栏：配色按钮在右上角，点开后弹层贴在按钮左侧 ── */}
       {/* 背景透明：纸纹由 HomePage 根容器统一铺（含侧边栏，D38） */}
-      <header className="relative flex-shrink-0 flex items-center gap-2 px-6 h-14 border-b border-ed-line">
+      {/* 毛玻璃顶栏：半透明卡片底 + backdrop 模糊，底边用渐隐细线代替硬横线 */}
+      <header className="relative flex-shrink-0 flex items-center gap-2 px-6 h-14 bg-card/55 backdrop-blur-lg shadow-[0_1px_12px_rgba(0,0,0,0.04)] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-linear-to-r after:from-transparent after:via-ed-line after:to-transparent after:content-['']">
         <span className="text-ed-title font-semibold text-ed-ink">开始</span>
         <div className="ml-auto relative">
           <button
