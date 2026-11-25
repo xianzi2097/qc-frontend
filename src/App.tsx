@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-route
 import { useAuth } from './lib/useAuth';
 import { LoadingProvider, useLoading } from './lib/useLoading';
 import LoadingOverlay from './components/ui/LoadingOverlay';
+import ChatWidget from './components/ui/ChatWidget';
 import StarHomePage from './components/star-home/StarHomePage';
 import HomePage from './components/home/HomePage';
 import TeacherDashboardWithSidebar from './components/teacher/TeacherDashboardWithSidebar';
@@ -66,6 +67,7 @@ export default function App() {
     <LoadingProvider>
       <BrowserRouter>
         <LoadingOverlay />
+        <ChatWidget />
         <Routes>
           <Route path="/" element={<HomePageSwitch />} />
           <Route path="/star" element={<StarRoute />} />
