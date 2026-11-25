@@ -148,12 +148,9 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
   // ── 主题配色：顶栏按钮点开后，在按钮左侧弹圆点选择器（第四个圆点展开色条） ──
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-      {/* ── 顶栏：配色按钮在右上角，点开后弹层贴在按钮左侧 ── */}
-      {/* 背景透明：纸纹由 HomePage 根容器统一铺（含侧边栏，D38） */}
-      <header className="relative flex-shrink-0 flex items-center gap-2 px-6 h-14 border-b border-ed-line">
-        <span className="text-ed-title font-semibold text-ed-ink">开始</span>
-        <div className="ml-auto relative">
+    <div className="relative flex-1 flex flex-col min-h-0 overflow-hidden">
+      {/* 配色按钮：原顶栏整条删除后浮在右上角；弹层结构与原顶栏一致（e2e E1 点 [title="主题配色"]） */}
+      <div className="absolute top-3 right-4 z-30">
           <button
             type="button"
             onClick={() => setShowThemePanel(v => !v)}
@@ -215,8 +212,7 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
               </div>
             </>
           )}
-        </div>
-      </header>
+      </div>
 
       {/* 内容区只占 80% 宽，左右各留 10% 边距 */}
       <div className={`flex-1 overflow-y-auto py-8 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
