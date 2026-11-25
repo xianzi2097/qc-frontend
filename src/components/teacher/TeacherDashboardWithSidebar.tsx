@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Terminal, Users, Cpu, LogOut, Mail, Calendar, BookOpen, Home, KeyRound, UserPlus,
+  Terminal, Users, LogOut, Mail, Calendar, BookOpen, Home, KeyRound, UserPlus,
 } from 'lucide-react';
 import { getAvatarCfg } from '../ui/AvatarPicker';
 import ChangePasswordDialog from '../ui/ChangePassword';
@@ -23,20 +23,6 @@ export default function TeacherDashboardWithSidebar({ username, role, logout }: 
       {/* 侧边栏导航 */}
       <div className="w-64 bg-white border-r border-slate-300 flex flex-col justify-between p-4">
         <div>
-          {/* Logo */}
-          <div className="flex items-center gap-3 px-2 py-4 mb-6 border-b border-slate-300">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-orange via-purple-500 to-cyan-400 flex items-center justify-center shadow-[0_0_30px_rgba(249,115,22,0.3)]">
-              <span className="text-3xl">🍊</span>
-            </div>
-            <div>
-              <h1 className="font-bold text-base tracking-wider text-slate-900">CodeNova</h1>
-              <span className="text-xs text-slate-500 flex items-center gap-1">
-                <Cpu size={12} className="text-emerald-600" />
-                数字化教师后台
-              </span>
-            </div>
-          </div>
-
           {/* 导航菜单 */}
           <nav className="space-y-1">
             <button
