@@ -151,8 +151,7 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
     <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
       {/* ── 顶栏：配色按钮在右上角，点开后弹层贴在按钮左侧 ── */}
       {/* 背景透明：纸纹由 HomePage 根容器统一铺（含侧边栏，D38） */}
-      {/* 苹果风毛玻璃顶栏：半透明白底 + saturate(180%) blur(20px) 高饱和模糊（macOS/iOS 同款参数）+ 发丝边缘高光 */}
-      <header className="relative flex-shrink-0 flex items-center gap-2 px-6 h-14 bg-white/45 [backdrop-filter:saturate(180%)_blur(20px)] [-webkit-backdrop-filter:saturate(180%)_blur(20px)] shadow-[inset_0_0.5px_0_rgba(255,255,255,0.7),inset_0_-0.5px_0_rgba(0,0,0,0.07),0_1px_8px_rgba(0,0,0,0.03)]">
+      <header className="relative flex-shrink-0 flex items-center gap-2 px-6 h-14 border-b border-ed-line">
         <span className="text-ed-title font-semibold text-ed-ink">开始</span>
         <div className="ml-auto relative">
           <button
