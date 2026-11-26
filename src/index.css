@@ -635,15 +635,15 @@ input[type="range"]::-moz-range-thumb {
   margin: 0.45em 0;
   border-radius: 0.6rem;
   overflow-x: auto;          /* 长代码行气泡内横向滚动 */
-  /* 恢复 github-dark 深色底：灰色关键字/注释必须有深底才可见（根因修复） */
-  background: #0d1117;
+  /* 浅色底（github 主题配色：浅底 + 深字，灰色注释天然可读） */
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
   padding: 0.6em 0.8em;
 }
 .chat-md pre code {
   background: transparent;
   padding: 0;
   font-size: 1em;            /* 代码是教学主角，不跟着正文再缩 */
-  color: #e1e4e8;
 }
 .chat-md table {
   display: block;            /* 宽表在气泡里横滚，不撑破布局 */

@@ -2,7 +2,7 @@ import hljs from 'highlight.js';
 import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 import { markedHighlight } from 'marked-highlight';
-import 'highlight.js/styles/github-dark.css';
+import 'highlight.js/styles/github.css';   // 浅色主题：浅底深字（GitHub 同款）
 
 // 全局只配置一次
 marked.use(markedHighlight({

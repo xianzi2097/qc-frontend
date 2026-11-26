@@ -98,13 +98,13 @@ export default function ChatWidget() {
                   {m.content}
                 </div>
               ) : (
-                <div key={i} className="bg-emerald-50 text-ed-ink rounded-2xl rounded-bl-sm px-3.5 py-2 max-w-[85%] break-words">
+                <div key={i} className="bg-orange-50 text-ed-ink rounded-2xl rounded-bl-sm px-3.5 py-2 max-w-[85%] break-words">
                   <div className="chat-md" dangerouslySetInnerHTML={{ __html: safeMarkdown(m.content) }} />
                 </div>
               )
             ))}
             {busy && (
-              <div className="bg-emerald-50 rounded-2xl rounded-bl-sm px-3.5 py-2.5 w-fit">
+              <div className="bg-orange-50 rounded-2xl rounded-bl-sm px-3.5 py-2.5 w-fit">
                 <span className="flex gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-ed-muted animate-bounce [animation-delay:0ms]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-ed-muted animate-bounce [animation-delay:150ms]" />
