@@ -602,7 +602,7 @@ input[type="range"]::-moz-range-thumb {
 
 /* ── 小橙气泡 Markdown 排版（safeMarkdown 产物；preflight 重置过的样式在此恢复） ── */
 .chat-md {
-  font-size: 0.875rem;
+  font-size: 0.7rem;        /* 窗口字体 80%（原 0.875rem） */
   line-height: 1.55;
   word-break: break-word;
 }
@@ -629,17 +629,21 @@ input[type="range"]::-moz-range-thumb {
   background: rgba(0, 0, 0, 0.07);
   padding: 0.1em 0.35em;
   border-radius: 0.3em;
-  font-size: 0.85em;
+  font-size: 0.9em;
 }
 .chat-md pre {
   margin: 0.45em 0;
   border-radius: 0.6rem;
   overflow-x: auto;          /* 长代码行气泡内横向滚动 */
+  /* 恢复 github-dark 深色底：灰色关键字/注释必须有深底才可见（根因修复） */
+  background: #0d1117;
+  padding: 0.6em 0.8em;
 }
 .chat-md pre code {
   background: transparent;
   padding: 0;
-  font-size: 0.8em;
+  font-size: 1em;            /* 代码是教学主角，不跟着正文再缩 */
+  color: #e1e4e8;
 }
 .chat-md table {
   display: block;            /* 宽表在气泡里横滚，不撑破布局 */

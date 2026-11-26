@@ -70,7 +70,7 @@ export default function ChatWidget() {
 
       {/* 聊天面板 */}
       {open && (
-        <div className="fixed bottom-28 right-6 z-40 w-[22rem] max-w-[calc(100vw-3rem)] h-[26rem] max-h-[calc(100vh-8rem)] rounded-2xl border border-ed-line bg-card shadow-2xl flex flex-col overflow-hidden animate-fadeIn">
+        <div className="fixed bottom-28 right-6 z-40 w-[22rem] max-w-[calc(100vw-3rem)] h-[32rem] max-h-[calc(100vh-7rem)] rounded-2xl border border-ed-line bg-card shadow-2xl flex flex-col overflow-hidden animate-fadeIn">
           <div className="flex items-center gap-2.5 px-4 py-3 border-b border-ed-line">
             <span className="w-8 h-8 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 shadow-sm flex items-center justify-center">
               <OrangeMark className="w-6 h-6" />
@@ -91,20 +91,20 @@ export default function ChatWidget() {
             </button>
           </div>
 
-          <div ref={listRef} className="flex-1 overflow-y-auto p-3 space-y-2.5 text-sm">
+          <div ref={listRef} className="flex-1 overflow-y-auto p-3 space-y-2.5 text-[0.7rem]">
             {msgs.map((m, i) => (
               m.role === 'user' ? (
                 <div key={i} className="ml-auto bg-brand text-white rounded-2xl rounded-br-sm px-3.5 py-2 max-w-[85%] whitespace-pre-wrap break-words">
                   {m.content}
                 </div>
               ) : (
-                <div key={i} className="bg-black/[0.05] text-ed-ink rounded-2xl rounded-bl-sm px-3.5 py-2 max-w-[85%] break-words">
+                <div key={i} className="bg-emerald-50 text-ed-ink rounded-2xl rounded-bl-sm px-3.5 py-2 max-w-[85%] break-words">
                   <div className="chat-md" dangerouslySetInnerHTML={{ __html: safeMarkdown(m.content) }} />
                 </div>
               )
             ))}
             {busy && (
-              <div className="bg-black/[0.05] rounded-2xl rounded-bl-sm px-3.5 py-2.5 w-fit">
+              <div className="bg-emerald-50 rounded-2xl rounded-bl-sm px-3.5 py-2.5 w-fit">
                 <span className="flex gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-ed-muted animate-bounce [animation-delay:0ms]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-ed-muted animate-bounce [animation-delay:150ms]" />
@@ -128,12 +128,12 @@ export default function ChatWidget() {
               placeholder="和小橙聊点什么…"
               maxLength={500}
               disabled={busy}
-              className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/[0.04] text-sm text-ed-ink placeholder:text-ed-muted outline-none focus:ring-2 focus:ring-brand/40 transition-shadow disabled:opacity-60"
+              className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/[0.04] text-[0.7rem] text-ed-ink placeholder:text-ed-muted outline-none focus:ring-2 focus:ring-brand/40 transition-shadow disabled:opacity-60"
             />
             <button
               onClick={send}
               disabled={busy || !input.trim()}
-              className="px-3.5 py-2 rounded-xl bg-brand text-white text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-40 cursor-pointer disabled:cursor-default"
+              className="px-3.5 py-2 rounded-xl bg-brand text-white text-[0.7rem] font-medium hover:opacity-90 transition-opacity disabled:opacity-40 cursor-pointer disabled:cursor-default"
             >
               发送
             </button>
