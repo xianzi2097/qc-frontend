@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { apiV2 } from '../../lib/api';
+import OrangeMark from './OrangeMark';
 
 /** 小橙同学 — 公开 AI 聊天浮窗（无登录、无持久记忆，上下文只在本组件 state 里） */
 
@@ -56,21 +57,23 @@ export default function ChatWidget() {
 
   return (
     <>
-      {/* 浮球按钮 */}
+      {/* 浮球按钮（bottom-12 避开右下角备案号页脚） */}
       <button
         onClick={() => setOpen(v => !v)}
         title="小橙同学"
         aria-label="小橙同学"
-        className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 text-white text-xl shadow-lg shadow-orange-500/30 flex items-center justify-center hover:scale-110 active:scale-95 transition-transform cursor-pointer"
+        className="fixed bottom-12 right-6 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 text-white shadow-lg shadow-orange-500/30 flex items-center justify-center hover:scale-110 active:scale-95 transition-transform cursor-pointer"
       >
-        {open ? <X className="w-5 h-5" strokeWidth={2.4} /> : '🍊'}
+        {open ? <X className="w-5 h-5" strokeWidth={2.4} /> : <OrangeMark className="w-7 h-7 drop-shadow-sm" />}
       </button>
 
       {/* 聊天面板 */}
       {open && (
-        <div className="fixed bottom-24 right-6 z-40 w-[22rem] max-w-[calc(100vw-3rem)] h-[26rem] max-h-[calc(100vh-8rem)] rounded-2xl border border-ed-line bg-card shadow-2xl flex flex-col overflow-hidden animate-fadeIn">
+        <div className="fixed bottom-28 right-6 z-40 w-[22rem] max-w-[calc(100vw-3rem)] h-[26rem] max-h-[calc(100vh-8rem)] rounded-2xl border border-ed-line bg-card shadow-2xl flex flex-col overflow-hidden animate-fadeIn">
           <div className="flex items-center gap-2.5 px-4 py-3 border-b border-ed-line">
-            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 text-white text-base flex items-center justify-center shadow-sm">🍊</span>
+            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 shadow-sm flex items-center justify-center">
+              <OrangeMark className="w-6 h-6" />
+            </span>
             <div className="min-w-0">
               <div className="text-sm font-semibold text-ed-ink leading-tight">小橙同学</div>
               <div className="text-[0.7rem] text-ed-muted flex items-center gap-1">
