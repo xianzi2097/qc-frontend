@@ -94,11 +94,11 @@ export default function ChatWidget() {
           <div ref={listRef} className="flex-1 overflow-y-auto p-3 space-y-2.5 text-[0.7rem]">
             {msgs.map((m, i) => (
               m.role === 'user' ? (
-                <div key={i} className="ml-auto bg-emerald-100 text-emerald-900 rounded-2xl rounded-br-sm px-3.5 py-2 max-w-[85%] whitespace-pre-wrap break-words">
+                <div key={i} className="ml-auto bg-emerald-100 text-emerald-900 rounded-2xl rounded-br-sm px-3.5 py-2 max-w-[68%] whitespace-pre-wrap break-words">
                   {m.content}
                 </div>
               ) : (
-                <div key={i} className="bg-orange-50 text-ed-ink rounded-2xl rounded-bl-sm px-3.5 py-2 max-w-[85%] break-words">
+                <div key={i} className="bg-orange-50 text-ed-ink rounded-2xl rounded-bl-sm px-3.5 py-2 w-fit max-w-[68%] break-words">
                   <div className="chat-md" dangerouslySetInnerHTML={{ __html: safeMarkdown(m.content) }} />
                 </div>
               )
