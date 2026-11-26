@@ -13,7 +13,7 @@ interface Msg {
 
 const GREETING: Msg = {
   role: 'assistant',
-  content: '我是小橙同学 🍊 编程、课程、或者随便什么，都可以问我～',
+  content: '我是小橙 🍊 编程、课程、或者随便什么，都可以问我～',
 };
 
 const MAX_CONTEXT = 12; // 与后端 §3.13 上限一致
@@ -61,8 +61,8 @@ export default function ChatWidget() {
       {/* 浮球按钮（bottom-12 避开右下角备案号页脚） */}
       <button
         onClick={() => setOpen(v => !v)}
-        title="小橙同学"
-        aria-label="小橙同学"
+        title="小橙"
+        aria-label="小橙"
         className="fixed bottom-12 right-6 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 text-white shadow-lg shadow-orange-500/30 flex items-center justify-center hover:scale-110 active:scale-95 transition-transform cursor-pointer"
       >
         {open ? <X className="w-5 h-5" strokeWidth={2.4} /> : <OrangeMark className="w-7 h-7 drop-shadow-sm" />}
@@ -76,10 +76,10 @@ export default function ChatWidget() {
               <OrangeMark className="w-6 h-6" />
             </span>
             <div className="min-w-0">
-              <div className="text-sm font-semibold text-ed-ink leading-tight">小橙同学</div>
+              <div className="text-sm font-semibold text-ed-ink leading-tight">小橙</div>
               <div className="text-[0.7rem] text-ed-muted flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
-                AI 小助手 · 问问就答
+                赛博同学
               </div>
             </div>
             <button
@@ -94,7 +94,7 @@ export default function ChatWidget() {
           <div ref={listRef} className="flex-1 overflow-y-auto p-3 space-y-2.5 text-[0.7rem]">
             {msgs.map((m, i) => (
               m.role === 'user' ? (
-                <div key={i} className="ml-auto bg-brand text-white rounded-2xl rounded-br-sm px-3.5 py-2 max-w-[85%] whitespace-pre-wrap break-words">
+                <div key={i} className="ml-auto bg-emerald-100 text-emerald-900 rounded-2xl rounded-br-sm px-3.5 py-2 max-w-[85%] whitespace-pre-wrap break-words">
                   {m.content}
                 </div>
               ) : (
