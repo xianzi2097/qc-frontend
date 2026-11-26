@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { apiV2 } from '../../lib/api';
+import { safeMarkdown } from '../../lib/markdown';
 import OrangeMark from './OrangeMark';
 
 /** 小橙同学 — 公开 AI 聊天浮窗（无登录、无持久记忆，上下文只在本组件 state 里） */
@@ -92,16 +93,15 @@ export default function ChatWidget() {
 
           <div ref={listRef} className="flex-1 overflow-y-auto p-3 space-y-2.5 text-sm">
             {msgs.map((m, i) => (
-              <div
-                key={i}
-                className={
-                  m.role === 'user'
-                    ? 'ml-auto bg-brand text-white rounded-2xl rounded-br-sm px-3.5 py-2 max-w-[85%] whitespace-pre-wrap break-words'
-                    : 'bg-black/[0.05] text-ed-ink rounded-2xl rounded-bl-sm px-3.5 py-2 max-w-[85%] whitespace-pre-wrap break-words'
-                }
-              >
-                {m.content}
-              </div>
+              m.role === 'user' ? (
+                <div key={i} className="ml-auto bg-brand text-white rounded-2xl rounded-br-sm px-3.5 py-2 max-w-[85%] whitespace-pre-wrap break-words">
+                  {m.content}
+                </div>
+              ) : (
+                <div key={i} className="bg-black/[0.05] text-ed-ink rounded-2xl rounded-bl-sm px-3.5 py-2 max-w-[85%] break-words">
+                  <div className="chat-md" dangerouslySetInnerHTML={{ __html: safeMarkdown(m.content) }} />
+                </div>
+              )
             ))}
             {busy && (
               <div className="bg-black/[0.05] rounded-2xl rounded-bl-sm px-3.5 py-2.5 w-fit">

@@ -599,3 +599,66 @@ input[type="range"]::-moz-range-thumb {
 .driver-overlay {
   transition: all 0.3s ease;
 }
+
+/* ── 小橙气泡 Markdown 排版（safeMarkdown 产物；preflight 重置过的样式在此恢复） ── */
+.chat-md {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  word-break: break-word;
+}
+.chat-md p { margin: 0.35em 0; }
+.chat-md p:first-child { margin-top: 0; }
+.chat-md p:last-child { margin-bottom: 0; }
+.chat-md ul, .chat-md ol { margin: 0.35em 0; padding-left: 1.35em; }
+.chat-md ul { list-style: disc; }
+.chat-md ol { list-style: decimal; }
+.chat-md li { margin: 0.15em 0; }
+.chat-md li::marker { color: var(--ed-muted, #94a3b8); }
+.chat-md h1, .chat-md h2, .chat-md h3,
+.chat-md h4, .chat-md h5, .chat-md h6 {
+  font-size: 1em;           /* 小气泡里标题降级为加粗文本，不占版面 */
+  font-weight: 700;
+  margin: 0.55em 0 0.3em;
+}
+.chat-md a {
+  color: var(--color-brand, #f97316);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.chat-md code {
+  background: rgba(0, 0, 0, 0.07);
+  padding: 0.1em 0.35em;
+  border-radius: 0.3em;
+  font-size: 0.85em;
+}
+.chat-md pre {
+  margin: 0.45em 0;
+  border-radius: 0.6rem;
+  overflow-x: auto;          /* 长代码行气泡内横向滚动 */
+}
+.chat-md pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.8em;
+}
+.chat-md table {
+  display: block;            /* 宽表在气泡里横滚，不撑破布局 */
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0.45em 0;
+  font-size: 0.85em;
+}
+.chat-md th, .chat-md td {
+  border: 1px solid var(--border-default, #e5e5e0);
+  padding: 0.25em 0.6em;
+  text-align: left;
+}
+.chat-md th { font-weight: 600; background: rgba(0, 0, 0, 0.04); }
+.chat-md blockquote {
+  margin: 0.45em 0;
+  padding: 0.1em 0 0.1em 0.75em;
+  border-left: 3px solid var(--border-default, #e5e5e0);
+  color: var(--ed-muted, #64748b);
+}
+.chat-md hr { margin: 0.6em 0; border: none; border-top: 1px solid var(--border-default, #e5e5e0); }
