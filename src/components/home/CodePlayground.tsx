@@ -15,7 +15,7 @@ import { LANGUAGE_CONFIG, submitCode, checkJudgeStatus } from './compilerApi';
 import type { JudgeStatus, CompileResult } from './compilerApi';
 import { CheckCircle, XCircle, Clock, HardDrive } from 'lucide-react';
 import { CODE_TEMPLATES } from './compilerTemplates';
-import { apiV2, fileHref, fetchUserSettings, updateUserSettings } from '../../lib/api';
+import { fetchUserSettings, updateUserSettings } from '../../lib/api';
 
 // ── 浅色语法高亮 ─────────────────────────────────────────
 const lightHighlighting = HighlightStyle.define([
@@ -88,9 +88,6 @@ export default function CodePlayground({ language: initLang }: Props) {
   const [cursorPos, setCursorPos] = useState({ line: 1, col: 1 });
   const [fontSize, setFontSize] = useState(16);
   const MIN_FONT = 12, MAX_FONT = 28, DEFAULT_FONT = 16;
-  // D35：viz 演示列表（HTML 页「载入演示」下拉用，公开读面）
-  const [demos, setDemos] = useState<{ id: string; name: string }[]>([]);
-  const [demoMsg, setDemoMsg] = useState('');
 
   // 从后端加载用户字体设置
   useEffect(() => {
@@ -192,32 +189,6 @@ export default function CodePlayground({ language: initLang }: Props) {
   }, [activeLang, fontSize]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const isLocal = activeLang === 'html';
-
-  // ── D35：进入 HTML 页时拉一次 viz 演示列表（公开读面） ──
-  useEffect(() => {
-    if (!isLocal) return;
-    let cancelled = false;
-    apiV2<{ items: { id: string; name: string }[] }>('/api/assets?bucket=viz')
-      .then(d => { if (!cancelled) setDemos(d.items); })
-      .catch(() => { /* 读面失败静默：下拉不出现即可 */ });
-    return () => { cancelled = true; };
-  }, [isLocal]);
-
-  // ── 载入演示：整文替换编辑器（dispatch → updateListener 同步 code 与预览） ──
-  const loadDemo = async (assetId: string) => {
-    const view = viewRef.current;
-    if (!view) return;
-    try {
-      const res = await fetch(fileHref(assetId, 'index.html'));
-      if (!res.ok) throw new Error(String(res.status));
-      const html = await res.text();
-      view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: html } });
-      setDemoMsg('已载入');
-    } catch {
-      setDemoMsg('载入失败');
-    }
-    window.setTimeout(() => setDemoMsg(''), 2000);
-  };
 
   // ── 切换语言时加载对应保存状态 ────────────────────────
   const switchLang = (lang: Language) => {
@@ -357,22 +328,6 @@ export default function CodePlayground({ language: initLang }: Props) {
           <div className="flex items-center gap-2 px-4 py-2 border-b border-ed-line ed-toolbar">
             <span className="text-xs font-medium text-ed-muted">{langConf.name} 代码</span>
             {!isLocal && <span className="text-xs text-ed-muted/60 ml-auto">Ctrl+Enter 运行</span>}
-            {isLocal && (
-              <div className="ml-auto flex items-center gap-2">
-                {demoMsg && <span className="text-xs text-ed-muted">{demoMsg}</span>}
-                {demos.length > 0 && (
-                  <select
-                    value=""
-                    onChange={e => { if (e.target.value) loadDemo(e.target.value); }}
-                    title="载入已上传的可视化演示"
-                    className="text-xs bg-white border border-ed-line rounded px-2 py-1 text-ed-muted cursor-pointer max-w-[12rem]"
-                  >
-                    <option value="">载入演示…</option>
-                    {demos.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
-                  </select>
-                )}
-              </div>
-            )}
           </div>
           <div ref={editorRef} className="flex-1 min-h-0 overflow-auto" />
         </div>

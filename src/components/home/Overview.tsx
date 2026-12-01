@@ -33,9 +33,9 @@ const TILE_GROUPS: { title: string; en: string; layout: string; items: { id: Hom
     en: 'CREATION',
     layout: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3',
     items: [
-      { id: 'compiler', desc: '写代码，直接运行' },
-      { id: 'scratch', desc: '积木编程，新窗口打开' },
-      { id: 'html-sandbox', desc: '一个 HTML 一张卡，点开直接看' },
+      { id: 'compiler', desc: '在网页端在线运行程序' },
+      { id: 'scratch', desc: '在线获取打开 Scratch 素材 ' },
+      { id: 'html-sandbox', desc: '交互式理解知识点' },
     ],
   },
   {
@@ -43,16 +43,16 @@ const TILE_GROUPS: { title: string; en: string; layout: string; items: { id: Hom
     en: 'LEARNING',
     layout: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3',
     items: [
-      { id: 'books', desc: '机构开放的全部课程' },
+      { id: 'books', desc: '开放全部学习课程' },
       { id: 'resources', desc: '练习题和课件素材' },
-      { id: 'docs', desc: '编程教程，在线学习' },
+      { id: 'docs', desc: '站点使用手册' },
     ],
   },
   {
-    title: '工具',
-    en: 'TOOLS',
+    title: '软件',
+    en: 'SOFTWARE',
     layout: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3',
-    items: [{ id: 'downloads', desc: '安装包和常用工具' }],
+    items: [{ id: 'downloads', desc: '安装包等软件' }],
   },
 ];
 
