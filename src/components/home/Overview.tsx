@@ -27,9 +27,10 @@ const THEMES = [
 ];
 
 /* ── 快速入口磁贴：分组覆盖侧边栏全部 9 个入口（「开始」即本页，不设磁贴） ── */
-const TILE_GROUPS: { title: string; layout: string; items: { id: HomeSection; desc: string }[] }[] = [
+const TILE_GROUPS: { title: string; en: string; layout: string; items: { id: HomeSection; desc: string }[] }[] = [
   {
     title: '创作',
+    en: 'CREATION',
     layout: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3',
     items: [
       { id: 'compiler', desc: '写代码，直接运行' },
@@ -39,6 +40,7 @@ const TILE_GROUPS: { title: string; layout: string; items: { id: HomeSection; de
   },
   {
     title: '学习',
+    en: 'LEARNING',
     layout: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3',
     items: [
       { id: 'books', desc: '机构开放的全部课程' },
@@ -48,10 +50,20 @@ const TILE_GROUPS: { title: string; layout: string; items: { id: HomeSection; de
   },
   {
     title: '工具',
+    en: 'TOOLS',
     layout: 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3',
     items: [{ id: 'downloads', desc: '安装包和常用工具' }],
   },
 ];
+
+/** 分区小标题：中文 + 风格点 + 大写英文（概览所有分区标题共用；英文与中文同字体同色同粗细） */
+const SectionTitle = ({ cn, en }: { cn: string; en: string }) => (
+  <span className="text-[0.82rem] font-semibold text-brand tracking-wide">
+    {cn}
+    <span className="mx-1.5 text-brand/50">·</span>
+    {en}
+  </span>
+);
 
 /** 板块 → 图标/文案（复用侧边栏 NAV，保证两处永远一致） */
 const NAV_MAP = new Map<HomeSection, (typeof NAV)[number]>(NAV.map(n => [n.id, n]));
@@ -216,14 +228,18 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
 
       {/* 内容区只占 80% 宽，左右各留 10% 边距 */}
       <div className={`flex-1 overflow-y-auto py-8 transition-all duration-700 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-        <div className="w-4/5 mx-auto">
+        {/* 内容列 = 原 w-4/5 的 92%（卡片等比收窄，分割线/间距保持对齐） */}
+        <div className="w-[73.6%] mx-auto">
 
         {/* ═══ 晨间简报头部 ═══ */}
-        <div className="mb-8">
-          <p className="text-[0.82rem] text-ed-muted mb-1.5 tracking-wide">
-            {dateStr} · {weekDay}
-          </p>
-          <h3 className="ed-serif text-[2rem] leading-snug font-extrabold text-ed-ink mb-3 tracking-tight">
+        <div className="mb-9">
+          <div className="flex items-center gap-2.5 mb-1.5">
+            <span className="w-6 h-[2px] rounded-full bg-linear-to-r from-brand-400 to-brand-600 flex-shrink-0" />
+            <p className="text-[0.82rem] text-ed-muted tracking-wide">
+              {dateStr} · {weekDay}
+            </p>
+          </div>
+          <h3 className="ed-serif text-[2rem] leading-snug font-extrabold mb-3 tracking-tight bg-linear-to-r from-brand to-brand-600 bg-clip-text text-transparent">
             {timeGreet}，{username}
           </h3>
           <p className="text-[0.88rem] text-ed-body leading-relaxed max-w-[40rem]">
@@ -236,7 +252,7 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-3">
               <Clock className="w-4 h-4 text-brand" strokeWidth={1.8} />
-              <span className="text-[0.82rem] font-semibold text-brand tracking-wide">最近</span>
+              <SectionTitle cn="最近" en="RECENT" />
               <div className="h-px flex-1 bg-ed-line/60" />
             </div>
             <div className="flex flex-wrap gap-2.5">
@@ -272,7 +288,7 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
         {courses.length > 0 && (
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-3">
-              <span className="text-[0.82rem] font-semibold text-brand tracking-wide">课程</span>
+              <SectionTitle cn="课程" en="COURSES" />
               <div className="h-px flex-1 bg-ed-line/60" />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -308,7 +324,7 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
         {TILE_GROUPS.map(group => (
           <div key={group.title} className="mb-8">
             <div className="flex items-center gap-3 mb-3">
-              <span className="text-[0.82rem] font-semibold text-brand tracking-wide">{group.title}</span>
+              <SectionTitle cn={group.title} en={group.en} />
               <div className="h-px flex-1 bg-ed-line/60" />
             </div>
             <div className={`grid gap-4 ${group.layout}`}>
@@ -331,9 +347,7 @@ export default function Overview({ onGoSection, recentOpens, onOpenRecent, cours
                       <Icon className="w-5 h-5" strokeWidth={2} />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[0.95rem] font-semibold text-ed-ink group-hover:text-brand transition-colors truncate">{nav.label}</span>
-                      </div>
+                      <div className="text-[0.95rem] font-semibold text-ed-ink group-hover:text-brand transition-colors truncate">{nav.label}</div>
                       <div className="text-[0.78rem] text-ed-muted truncate mt-0.5">{desc}</div>
                     </div>
                     {/* 非外链项：悬停箭头滑入 */}

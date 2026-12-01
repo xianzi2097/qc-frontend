@@ -555,10 +555,6 @@ export default function AssetManager() {
             <span className="text-sm font-bold text-slate-900 truncate">{selected.name}</span>
             {isCourseFamily(selected.bucket) && (
               <>
-                {selected.format === 'ebook' && publish.state === 'done' && (
-                  <a href={`/course/${selected.id}/`} target="_blank" rel="noreferrer"
-                    className="text-xs text-brand-orange hover:underline">预览</a>
-                )}
                 {selected.format === 'ebook' && (
                   <button onClick={handlePublish} disabled={publishing}
                     className="text-xs bg-white border border-slate-300 text-slate-700 px-3 py-1 rounded-lg flex items-center gap-1 hover:border-brand-orange disabled:opacity-50">
